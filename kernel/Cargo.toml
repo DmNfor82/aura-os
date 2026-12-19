@@ -1,0 +1,16 @@
+[package]
+name = "aura-core"
+version = "0.1.0"
+edition = "2021"
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = false        # LTO мешает GDB сопоставлять код с исходниками
+codegen-units = 1
+debug = true       # ← главное: включает отладочную информацию
+strip = false      # ← и убираем вырезание символов
+
+
+[features]
+trace = []  # Включить для детальной отладки

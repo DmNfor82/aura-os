@@ -1,0 +1,533 @@
+mmu: L1=0x4025e000 L2=0x4025f000 L3=0x40260000
+mmu on: mair=0x4ff tcr=0x200803519
+mmu live
+[DTB] probe: x0=0x0
+[DTB] источник: PA 0x40000000
+[DTB] magic OK, total=1048576B, off_struct=0x40, version=17
+[DTB] timer: найдено 4 interrupt-троек (cell=12)
+[DTB] timer: irq[0] type=1 num=13 (IntID 29)
+[DTB] timer: irq[1] type=1 num=14 (IntID 30)
+[DTB] timer: irq[2] type=1 num=11 (IntID 27)
+[DTB] timer: irq[3] type=1 num=10 (IntID 26)
+[DTB] После парсинга: INTERRUPT_CELLS = 3
+[DTB] memory: base=0x40000000 size=0x8000000 (128 MiB)
+[DTB] uart: DTB=0x9000000 const=0x9000000
+[DTB] timer arm,armv8-timer: found
+[DTB] timer: IRQ из дерева IntID=30
+[DTB] timer: clock-frequency нет — частота из CNTFRQ_EL0
+[DTB] cpus: 8 (mpidr 0..7)
+[DTB]   cpu0: mpidr=0x0
+[DTB]   cpu1: mpidr=0x1
+[DTB]   cpu2: mpidr=0x2
+[DTB]   cpu3: mpidr=0x3
+[DTB]   cpu4: mpidr=0x4
+[DTB]   cpu5: mpidr=0x5
+[DTB]   cpu6: mpidr=0x6
+[DTB]   cpu7: mpidr=0x7
+[TIMER] INTERRUPT_CELLS при инициализации = 3
+[TIMER] freq=62500000 Hz (CNTFRQ_EL0; clock-frequency в дереве нет)
+[TIMER] инициализация завершена успешно (cval=6899468)
+pmm: RAM base=0x40000000 size=0x8000000 frames=32768 (625 reserved, 32143 free)
+[PMM] initrd reserved: frames=11 (0x46000000..0x4600b000)
+[INITRD] найден: PA=0x46000000 size=45056
+[INITRD] u @ 0x46000160 size=9264
+[INITRD] console @ 0x46002590 size=9280
+[INITRD] sup @ 0x460049d0 size=9200
+[INITRD] m @ 0x46006dc0 size=9184
+[OK] Survived SVC test
+mmu probe OK: 0xa0aa000012345678 seen through alias 0x8005da40
+[SMP] ядер из дерева: 8
+mmu on: mair=0x4ff tcr=0x200803519
+mmu on: mair=0x4ff tcr=0x200803519
+mmu live
+mmu on: mair=0x4ff tcr=0x200803519
+mmu live
+mmu live
+[cpu1] live: MMU on, percpu cpu_id=1 current_task=18446744073709551615
+[cpu4] live: MMU on, percpu cpu_id=4 current_task=18446744073709551615
+mmu on: mair=0x4ff tcr=0x200803519
+mmu on: mair=0x4ff tcr=0x200803519
+mmu live
+mmu on: mair=0x4ff tcr=0x200803519
+mmu live
+mmu live
+[cpu1] ticks enabled
+[cpu5] live: MMU on, percpu cpu_id=5 current_task=18446744073709551615
+[cpu2] live: MMU on, percpu cpu_id=2 current_task=18446744073709551615
+[cpu5] ticks enabled
+[cpu3] live: MMU on, percpu cpu_id=3 current_task=18446744073709551615
+[cpu2] ticks enabled
+mmu on: mair=0x4ff tcr=0x200803519
+[cpu7] live: MMU on, percpu cpu_id=7 current_task=18446744073709551615
+mmu live
+[cpu4] ticks enabled
+[cpu6] live: MMU on, percpu cpu_id=6 current_task=18446744073709551615
+[cpu7] ticks enabled
+[cpu3] ticks enabled
+[cpu6] ticks enabled
+[cpu1] lock test: my share done
+[cpu1] entering scheduler
+[cpu3] lock test: my share done
+[cpu3] entering scheduler
+[cpu5] lock test: my share done
+[cpu5] entering scheduler
+[cpu4] lock test: my share done
+[cpu4] entering scheduler
+[cpu7] lock test: my share done
+[cpu7] entering scheduler
+[cpu2] lock test: my share done
+[cpu2] entering scheduler
+[cpu6] lock test: my share done
+[cpu6] entering scheduler
+[SMP] lock test total=400000 (expected 400000)
+[SMP] lock test OK
+[SMP] cpu1 confirmed alive
+[SMP] cpu2 confirmed alive
+[SMP] cpu3 confirmed alive
+[SMP] cpu4 confirmed alive
+[SMP] cpu5 confirmed alive
+[SMP] cpu6 confirmed alive
+[SMP] cpu7 confirmed alive
+[USER] Запуск программ...
+[MANIFEST] записей: 5
+[USER] запуск u: code VA=0x200000000 cpu=0
+[ELF] u: source=initrd ptr=0x46000160 len=9264
+[ELF] u: magic ok, entry 0x200000000, 9264 байт
+[ELF] u: PT_LOAD off=0x1000 va=0x200000000 filesz=104 memsz=104
+mmu: task 2 tables L1=0x40273000 L2=0x40274000 L3=0x40275000
+[USER] u: таблицы привязаны (task 2)
+[USER] запуск console: code VA=0x200020000 cpu=2
+[ELF] console: source=initrd ptr=0x46002590 len=9280
+[ELF] console: magic ok, entry 0x200000000, 9280 байт
+[ELF] console: PT_LOAD off=0x1000 va=0x200000000 filesz=84 memsz=84
+mmu: task 3 tables L1=0x40278000 L2=0x40279000 L3=0x4027a000
+[USER] console: таблицы привязаны (task 3)
+[USER] запуск m: code VA=0x200060000 cpu=1
+[ELF] m: source=initrd ptr=0x46006dc0 len=9184
+[ELF] m: magic ok, entry 0x200000000, 9184 байт
+[ELF] m: PT_LOAD off=0x1000 va=0x200000000 filesz=24 memsz=24
+mmu: task 4 tables L1=0x4027d000 L2=0x4027e000 L3=0x4027f000
+[USER] m: таблицы привязаны (task 4)
+[USER] запуск sup: code VA=0x200080000 cpu=0
+[ELF] sup: source=initrd ptr=0x460049d0 len=9200
+[ELF] sup: magic ok, entry 0x200000000, 9200 байт
+[ELF] sup: PT_LOAD off=0x1000 va=0x200000000 filesz=28 memsz=28
+mmu: task 5 tables L1=0x40282000 L2=0x40283000 L3=0x40284000
+[USER] sup: таблицы привязаны (task 5)
+[USER] запуск virq: code VA=0x2000a0000 cpu=2
+[ELF] virq: source=initrd ptr=0x460091a0 len=4872
+[ELF] virq: magic ok, entry 0x200000000, 4872 байт
+[ELF] virq: PT_LOAD off=0x1000 va=0x200000000 filesz=120 memsz=120
+mmu: task 6 tables L1=0x40287000 L2=0x40288000 L3=0x40289000
+[USER] virq: таблицы привязаны (task 6)
+[GRANT] CAP_IRQ: task 6 → IntID 33 (из манифеста)
+[GRANT] применено: 8 (источник: initrd)
+[EP] реестр:
+  ep 3 -> task 3
+[INIT] Initialization complete
+[USER FAULT] EC=0x24 ESR=0x0000000092000047 FAR=0x0000000200040000
+[INIT] task 0 state=1
+  cause: translation fault (DFSC=0x07), write
+[MMIO] svc#6: task 3 map VA=0x200040000 PA=0x9000000 OK (1 pages)
+[INIT] task 1 state=4
+  task 4
+[INIT] task 2 state=1
+[INIT] task 3 state=4
+[INIT] task 4 state=0
+[MMIO] svc#6: task 6 map VA=0x200040000 PA=0x9000000 OK (1 pages)
+[INIT] task 5 state=1
+[INIT] task 6 state=2
+Active tasks: 7
+1
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+user: process 4 killed, frames+tables released
+[U] svc#3 denied: task 2 ep=1
+1
+[2
+EVT] task 4 FAULT → supervisor
+3
+[B] recv 1
+[SUP] svc#7: task 4 reason=1 — not registered, ignored
+2
+[B] recv 2
+[B] recv 3
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 4
+[B] re5
+cv 5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 6
+[B] re7
+cv 7
+[B] recv 88
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 9
+[B] recv 10
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 11
+1
+2
+3
+1
+[B] rec2
+v 12
+[B] re3
+cv 13
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 14
+4
+[B] recv 5
+15
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 16
+6
+[B] recv 17
+7
+8
+[B] recv 18
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 19
+[B] recv 20
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 21
+[B] rec2v 
+22
+3
+[B] recv 23
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 24
+[B] recv 25
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 26
+[7
+B] recv 27
+[B] recv8 28
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+29
+0
+[B] recv 30
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 31
+1
+2
+3
+1
+[B] recv 32
+2
+[B] recv 333
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 34
+[B] re5cv 
+35
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 36
+[USER FAULT] EC=0x24 ESR=0x000000009200000d FAR=0x0000000000000000
+  cause: permission fault (DFSC=0x0d), read
+  task 6
+[B] recv 37
+user: process 6 killed, frames+tables released
+[EVT] task 6 FAULT → supervisor
+[SUP] svc#7: task 6 reason=1 restart #1/37
+
+[ELF] virq-rebuild: source=initrd ptr=0x460091a0 len=4872
+[ELF] virq: magic ok, entry 0x200000000, 4872 байт
+[ELF] virq: PT_LOAD off=0x1000 va=0x200000000 filesz=120 memsz=120
+mmu: task 6 tables L1=0x4027d000 L2=0x4027e000 L3=0x4027f000
+[USER] virq восстановлен (slot 6)
+[GRANT] CAP_IRQ: task 6 → IntID 33 (из манифеста)
+[SUP] task 6 restarted
+[MMIO] svc#6: task 6 map VA=0x200040000 PA=0x9000000 OK (1 pages)
+[B] recv 38
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 39
+[B0
+] recv 40
+`[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[B]
+1
+ recv 41
+2
+[B] recv 42
+3
+[B] recv 43
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 44
+[B] re5
+cv 45
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] rec1
+2
+v 3
+6
+46
+7
+[B] recv 47
+8
+[B] recv 48
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 499
+
+0
+[B] recv 50
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B]3
+1
+ recv 51
+[B] recv 52
+2
+[B] recv 53
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4[B] recv 
+54
+[B] recv 55
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 51
+6
+2
+3
+6
+[B] r7ecv 57
+
+[B] recv 85
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 59
+9
+[B] recv 60
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 61
+2
+3
+1
+[B] recv 2
+62
+[B] recv 3
+63
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 64
+4
+[B] recv 65
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 666
+
+a7
+[B] recv 67
+8
+[B] recv 68
+l[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 69
+9
+0
+[B] recv 70
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 71
+1
+[B] recv 722
+
+i[B] recv3
+ 73
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 74
+[B] recv 75
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 76
+s[B] recv 77
+7
+a8
+[B] recv 78
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[9
+B] recv 79
+[B]0
+ recv 80
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 81
+[B] recv 82
+2
+[B] re3
+cv 83
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 84
+[B] recv 85
+5
+QEMU: Terminated
+

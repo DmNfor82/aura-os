@@ -1,0 +1,11 @@
+/target
+*.log
+!AuraCore_evidence/*.log
+initrd.img
+ram.bin
+
+# cargo artifacts
+user-programs/target/
+
+# Сборочные артефакты
+kernel/target/

@@ -1,0 +1,8620 @@
+mmu: L1=0x4025f000 L2=0x40260000 L3=0x40261000
+mmu on: mair=0x4ff tcr=0x200803519
+mmu live
+[DTB] probe: x0=0x0
+[DTB] источник: PA 0x40000000
+[DTB] magic OK, total=1048576B, off_struct=0x40, version=17
+[DTB] timer: найдено 4 interrupt-троек (cell=12)
+[DTB] timer: irq[0] type=1 num=13 (IntID 29)
+[DTB] timer: irq[1] type=1 num=14 (IntID 30)
+[DTB] timer: irq[2] type=1 num=11 (IntID 27)
+[DTB] timer: irq[3] type=1 num=10 (IntID 26)
+[DTB] После парсинга: INTERRUPT_CELLS = 3
+[DTB] memory: base=0x40000000 size=0x8000000 (128 MiB)
+[DTB] uart: DTB=0x9000000 const=0x9000000
+[DTB] timer arm,armv8-timer: found
+[DTB] timer: IRQ из дерева IntID=30
+[DTB] timer: clock-frequency нет — частота из CNTFRQ_EL0
+[DTB] cpus: 8 (mpidr 0..7)
+[DTB]   cpu0: mpidr=0x0
+[DTB]   cpu1: mpidr=0x1
+[DTB]   cpu2: mpidr=0x2
+[DTB]   cpu3: mpidr=0x3
+[DTB]   cpu4: mpidr=0x4
+[DTB]   cpu5: mpidr=0x5
+[DTB]   cpu6: mpidr=0x6
+[DTB]   cpu7: mpidr=0x7
+[TIMER] INTERRUPT_CELLS при инициализации = 3
+[TIMER] freq=62500000 Hz (CNTFRQ_EL0; clock-frequency в дереве нет)
+[TIMER] инициализация завершена успешно (cval=6832301)
+pmm: RAM base=0x40000000 size=0x8000000 frames=32768 (626 reserved, 32142 free)
+[PMM] initrd reserved: frames=11 (0x46000000..0x4600b000)
+[INITRD] найден: PA=0x46000000 size=45056
+[INITRD] u @ 0x46000160 size=9264
+[INITRD] console @ 0x46002590 size=9280
+[INITRD] sup @ 0x460049d0 size=9200
+[INITRD] m @ 0x46006dc0 size=9184
+[OK] Survived SVC test
+mmu probe OK: 0xa0aa000012345678 seen through alias 0x8005ea40
+[SMP] ядер из дерева: 8
+mmu on: mair=0x4ff tcr=0x200803519
+mmu live
+[cpu1] live: MMU on, percpu cpu_id=1 current_task=18446744073709551615
+mmu on: mair=0x4ff tcr=0x200803519
+[cpu1] ticks enabled
+mmu live
+mmu on: mair=0x4ff tcr=0x200803519
+[cpu2] live: MMU on, percpu cpu_id=2 current_task=18446744073709551615
+mmu on: mair=0x4ff tcr=0x200803519
+mmu on: mair=0x4ff tcr=0x200803519
+mmu on: mair=0x4ff tcr=0x200803519
+[cpu2] ticks enabled
+mmu live
+[cpu5] live: MMU on, percpu cpu_id=5 current_task=18446744073709551615
+mmu live
+mmu live
+mmu live
+[cpu5] ticks enabled
+[cpu3] live: MMU on, percpu cpu_id=3 current_task=18446744073709551615
+[cpu7] live: MMU on, percpu cpu_id=7 current_task=18446744073709551615
+mmu on: mair=0x4ff tcr=0x200803519
+[cpu7] ticks enabled
+[cpu4] live: MMU on, percpu cpu_id=4 current_task=18446744073709551615
+mmu live
+[cpu4] ticks enabled
+[cpu6] live: MMU on, percpu cpu_id=6 current_task=18446744073709551615
+[cpu3] ticks enabled
+[cpu6] ticks enabled
+[cpu2] lock test: my share done
+[cpu2] entering scheduler
+[cpu6] lock test: my share done
+[cpu6] entering scheduler
+[cpu1] lock test: my share done
+[cpu1] entering scheduler
+[cpu7] lock test: my share done
+[cpu7] entering scheduler
+[cpu3] lock test: my share done
+[cpu3] entering scheduler
+[cpu4] lock test: my share done
+[cpu4] entering scheduler
+[cpu5] lock test: my share done
+[cpu5] entering scheduler
+[SMP] lock test total=400000 (expected 400000)
+[SMP] lock test OK
+[SMP] cpu1 confirmed alive
+[SMP] cpu2 confirmed alive
+[SMP] cpu3 confirmed alive
+[SMP] cpu4 confirmed alive
+[SMP] cpu5 confirmed alive
+[SMP] cpu6 confirmed alive
+[SMP] cpu7 confirmed alive
+[USER] Запуск программ...
+[MANIFEST] записей: 5
+[USER] запуск u: code VA=0x200000000 cpu=0
+[ELF] u: source=initrd ptr=0x46000160 len=9264
+[ELF] u: magic ok, entry 0x200000000, 9264 байт
+[ELF] u: PT_LOAD off=0x1000 va=0x200000000 filesz=104 memsz=104
+mmu: task 2 tables L1=0x40274000 L2=0x40275000 L3=0x40276000
+[USER] u: таблицы привязаны (task 2)
+[USER] запуск console: code VA=0x200020000 cpu=2
+[ELF] console: source=initrd ptr=0x46002590 len=9280
+[ELF] console: magic ok, entry 0x200000000, 9280 байт
+[ELF] console: PT_LOAD off=0x1000 va=0x200000000 filesz=84 memsz=84
+mmu: task 3 tables L1=0x40279000 L2=0x4027a000 L3=0x4027b000
+[USER] console: таблицы привязаны (task 3)
+[USER] запуск m: code VA=0x200060000 cpu=1
+[ELF] m: source=initrd ptr=0x46006dc0 len=9184
+[ELF] m: magic ok, entry 0x200000000, 9184 байт
+[ELF] m: PT_LOAD off=0x1000 va=0x200000000 filesz=24 memsz=24
+mmu: task 4 tables L1=0x4027e000 L2=0x4027f000 L3=0x40280000
+[USER] m: таблицы привязаны (task 4)
+[USER] запуск sup: code VA=0x200080000 cpu=0
+[ELF] sup: source=initrd ptr=0x460049d0 len=9200
+[ELF] sup: magic ok, entry 0x200000000, 9200 байт
+[ELF] sup: PT_LOAD off=0x1000 va=0x200000000 filesz=28 memsz=28
+mmu: task 5 tables L1=0x40283000 L2=0x40284000 L3=0x40285000
+[USER] sup: таблицы привязаны (task 5)
+[USER] запуск virq: code VA=0x2000a0000 cpu=2
+[ELF] virq: source=initrd ptr=0x460091a0 len=4856
+[ELF] virq: magic ok, entry 0x200000000, 4856 байт
+[ELF] virq: PT_LOAD off=0x1000 va=0x200000000 filesz=104 memsz=104
+mmu: task 6 tables L1=0x40288000 L2=0x40289000 L3=0x4028a000
+[USER] virq: таблицы привязаны (task 6)
+[GRANT] CAP_IRQ: task 6 → IntID 33 (из манифеста)
+[GRANT] применено: 8 (источник: initrd)
+[EP] реестр:
+  ep 3 -> task 3
+[INIT] Initialization complete
+[USER FAULT] EC=0x24 ESR=0x0000000092000047 FAR=0x0000000200040000
+[MMIO] svc#6: task 3 map VA=0x200040000 PA=0x9000000 OK (1 pages)
+  cause: translation fault (DFSC=0x07), write
+[INIT] task 0 state=1
+[MMIO] svc#6: task 6 map VA=0x200040000 PA=0x9000000 OK (1 pages)
+  task 4
+[INIT] task 1 state=4
+[INIT] task 2 state=1
+[EVT] task 4 FAULT → supervisor
+[INIT] task 3 state=4
+[INIT] task 4 state=0
+[INIT] task 5 state=1
+[INIT] task 6 state=4
+Active tasks: 7
+1
+[U] svc#3 denied: task 2 token=99
+user: process 4 killed, frames+tables released
+[SVC] denied: task 2 svc #6 (token 99)
+[B] recv 1
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[SUP] svc#7: task 4 reason=1 — not registered, ignored
+2
+[B] recv 2
+[B] r3
+ecv 3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+4
+[B] recv 55
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 6
+3
+6
+[B] recv 7
+7
+[B] re8
+cv 8
+[SVC] denied: task 1 svc #4
+[B] recv denied, sleeping forever
+[EVT] task 1 SLEEP_FOREVER → supervisor
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[SUP] sv2
+c#7: task 3
+1 reason=2 restart #1/3
+[SUP] task 1 restarted
+[B] recv 9
+9
+[B] recv 10
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec1
+v 11
+[B] recv 12
+2
+[B] recv 13
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 14
+[B] recv 15
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 162
+
+3
+6
+[B] recv 17
+7
+[B] recv 18
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 19
+9
+[B] rec0
+v 20
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 212
+
+3
+1
+[B] recv 222
+
+[B]3
+ recv 23
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 244
+
+[B] recv 25
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 26
+[B] recv 277
+
+[B] recv 28
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 29
+0
+[B] recv 30
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] rec3v 
+31
+1
+[B] recv 32
+2
+[3
+B] recv 33
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 34
+5
+[B] recv 35
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 36
+[B] 7
+recv 37
+[B] recv 838
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re9
+cv 39
+[B] recv 0
+40
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 41
+1
+[B] recv 42
+2
+[B] r3
+ecv 43
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 44
+4
+[B] r5
+ecv 45
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 46
+[B] recv 47
+7
+[B] recv 8
+48
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[9
+B] recv 49
+[B] recv 500
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec1
+v 51
+[B] recv 52
+2
+[B] recv 53
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[4
+B] recv 54
+[B] recv 55
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 56
+6
+[B] recv 577
+
+[8
+B] recv 58
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 59
+[B] recv 0
+60
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[1B] recv 6
+1
+2
+3
+1
+2
+[B] recv 62
+[B] recv 633
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 4
+recv 64
+5
+[B] recv 65
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] re3
+6
+cv 66
+[B] recv 677
+
+[B] recv 68
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 69
+9
+[B] recv 70
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 71
+[B] recv 72
+2
+[B] recv 73
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[4
+B] recv 74
+5
+[B] recv 75
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 76
+6
+[B] recv 77
+7
+8
+[B] recv 78
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 79
+[B] recv 80
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 81
+[B] r2
+ecv 82
+[B] rec3
+v 83
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 84
+5
+[B] recv 85
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 86
+1
+2
+3
+6
+[B] recv7
+ 87
+[B8
+] recv 88
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 89
+9
+[B0
+] recv 90
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 91
+1
+2
+[B] recv 92
+[B] recv 933
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 94
+[B] rec5
+v 95
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 96
+6
+7
+[B] recv 97
+[B] recv 98
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 99
+9
+[B] recv 100
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 1
+recv 101
+[B] recv 102
+2
+[B] recv 103
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 104
+4
+[B] rec5
+v 105
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 106
+[B] 7
+recv 107
+8
+[B] recv 108
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+109
+[B]0
+ recv 110
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B1
+] recv 111
+2
+[B] recv 112
+[B] recv 3
+113
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 114
+[B] re5
+cv 115
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B]1
+2
+3
+6
+ recv 116
+[B] 7
+recv 117
+[B] recv 118
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[9
+B] recv 119
+[B] re0
+cv 120
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1
+121
+2
+3
+1
+[B] recv 122
+2
+[B] recv 3
+123
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4cv 
+124
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[B] 5
+recv 125
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 126
+[B] recv 7
+127
+[B] recv 128
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+129
+[B] recv 0
+130
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 131
+[B] recv 132
+2
+3
+[B] recv 133
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 134
+5
+[B] recv 135
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 6
+136
+[B] 7
+recv 137
+8
+[B] recv 138
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 139
+[B] recv 140
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1
+141
+[B] recv 2
+142
+3
+[B] recv 143
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 144
+4
+[B] recv 5
+145
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 146
+6
+[B] recv 7
+147
+[B] recv 8
+148
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 149
+9
+0
+[B] recv 150
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[B] recv
+1
+ 151
+[B]2
+ recv 152
+[B] recv 153
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 154
+4
+5
+[B] recv 155
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 156
+[B] rec7
+v 157
+[8
+B] recv 158
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 159
+[B] recv 160
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 161
+1
+2
+[B] recv 162
+[B] recv 1633
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 164
+[B] recv 1655
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B2
+3] recv 166
+
+6
+[B] re7
+cv 167
+8
+[B] recv 168
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 169
+[B] recv 170
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 171
+[B] re2
+cv 172
+[B] r3
+ecv 173
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 174
+4
+5
+[B] recv 175
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 176
+[B] recv 17
+77
+[B] re8
+cv 178
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 179
+[0
+B] recv 180
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[2
+B]3
+ re1
+cv 181
+[B] recv 182
+2
+[B] recv 183
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 184
+[B] recv 185
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 186
+[RACE] t=372 dst 3 r=R_RECV state=4
+6
+[B] r7
+ecv 187
+8
+[B] recv 188
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 189
+9
+[B] recv 10
+90
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] r
+ecv 2
+3191
+
+1
+2
+[B] recv 192
+[B] recv 13
+93
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+194
+[B] recv 195
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1961
+
+2
+3
+6
+[B] r7
+ecv 197
+[B] recv 198
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 199
+[B] recv 200
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1
+201
+[B] recv 2
+202
+[B] re3
+cv 203
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 204
+[5B] r
+ecv 205
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 206
+[B] recv 207
+7
+[B] recv8
+ 208
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 209
+9
+[B] recv 210
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 211
+1
+2
+[B] recv 212
+[B] recv 3
+213
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 214
+4
+5
+[B] recv 215
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv2
+3
+6
+ 216
+[B] recv 217
+7
+[B] recv 2188
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[9
+B] recv 219
+[B] 0
+recv 220
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] recv 221
+
+2
+3
+1
+[B] recv 222
+2
+[B] rec3
+v 223
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 224
+[B] recv 225
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec6
+v 226
+7
+[B] recv 227
+[B] recv 228
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B]9
+ recv 229
+[B] 0
+recv 230
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 2312
+3
+1
+
+[B] recv 232
+2
+[B] recv 233
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 234
+[B] recv 235
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=472 dst 3 r=R_RECV state=2
+[B6
+] recv 236
+7
+[B] recv 237
+8
+[B] recv 238
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[9
+B] recv 239
+[B]0
+ recv 240
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 241
+1
+2
+[B] recv 242
+[B] 3
+recv 243
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 244
+[B] recv 25
+45
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 246
+3
+6
+7[B] recv
+ 247
+[B]8
+ recv 248
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B9
+] recv 249
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[B] recv 250
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] re
+cv 2
+3
+1251
+
+[B] recv 252
+2
+3
+[B] recv 253
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 254
+4
+5
+[B] recv 255
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=512 dst 3 r=R_RECV state=2
+[B6
+] recv 256
+[B] recv7
+ 257
+8
+[B] recv 258
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 259
+9
+[B] r0
+ecv 260
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 261
+[RACE] t=522 dst 3 r=R_RECV state=2
+1
+[B] recv 262
+2
+[3
+B] recv 263
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 264
+[B] recv 5
+265
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] rec1
+v 2662
+
+3
+6
+7
+[B] recv 267
+[B] recv 2688
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 269
+[0
+B] recv 270
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 271
+1
+[B] 2
+recv 272
+[B] r3
+ecv 273
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 274
+4
+[B] r5
+ecv 275
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 276
+1
+2
+3
+6
+[B] recv 27
+77
+[B] rec8
+v 278
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 29
+79
+[B] rec0
+v 280
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 2811
+
+2
+3
+1
+2
+[B] recv 282
+[B] recv3
+ 283
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+284
+[5
+B] recv 285
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2[B] recv 286
+
+3
+6
+7
+[B] recv 287
+8
+[B] recv 288
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B]9
+ recv 289
+[B] re0
+cv 290
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 291
+2
+[B] recv 292
+[B] r3
+ecv 293
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 294
+[B] recv 295
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 296
+[B] recv 297
+7
+[B] recv 298
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[9
+B] recv 299
+[B] recv 3000
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r1
+ecv 301
+2
+[B] recv 302
+3
+[B] recv 303
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 304
+[B] recv 305
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] 1
+2
+3
+6
+recv 306
+[B] 7
+recv 307
+[B] r8
+ecv 308
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 3099
+
+[B] 0
+recv 310
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 311
+1
+2
+[B] recv 312
+[B] recv 313
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 314
+4
+5
+[B] recv 315
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6[B] recv 316
+
+7
+[B] recv 317
+[B] r8
+ecv 318
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 319
+9
+[B] recv 0
+320
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[1
+B] recv 2
+321
+3
+1
+[B2
+] recv 322
+[B] recv 323
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4324
+
+[B] recv5
+ 325
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 326
+6
+[B] recv 327
+7
+[B8
+] recv 328
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 329
+9
+[B] recv0
+ 330
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] re
+cv 32
+31
+3
+1
+[B] recv 332
+2
+[B] recv 333
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 3344
+
+5
+[B] recv 335
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 336
+[B] re7
+cv 337
+[B] recv 338
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+339
+[B] recv 340
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 341
+1
+2
+[B] recv 342
+[3B] rec
+v 343
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 344
+4
+[B] re5
+cv 345
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 346
+[B] recv 347
+7
+[B] recv8
+ 348
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 349
+[B] re0
+cv 350
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 351
+[B]2
+ recv 352
+[B] recv 353
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 3544
+
+5
+[B] recv 355
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] rec1
+v 3562
+3
+
+6
+[B] recv7
+ 357
+[B] recv 8
+358
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[9
+B] recv 359
+[B] recv 360
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 361
+1
+2
+[B] recv 362
+[B] recv 363
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 364
+[B] recv 365
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 32
+3
+6
+66
+[B] recv 367
+7
+8
+[B] recv 368
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 369
+9
+0
+[B] recv 370
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 371
+2
+3
+1
+1
+[B] recv 3722
+
+[B3
+] recv 373
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 374
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[B5
+] recv 375
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 3
+6
+376
+[B] recv 377
+7
+[B] recv 3788
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 379
+9
+0
+[B] recv 380
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] rec1
+2
+3
+1
+v 381
+[B] r2
+ecv 382
+[B] recv 3
+383
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 384
+4
+5
+[B] recv 385
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[6
+B] recv 386
+7
+[B] recv 387
+8
+[B] recv 388
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 389
+[B] r0
+ecv 390
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 391
+[B] re2
+cv 392
+[B] recv 3
+393
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 394
+5
+[B] recv 395
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B]2
+3
+6
+ recv 396
+[B] re7
+cv 397
+8
+[B] recv 398
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 399
+0
+[B] recv 400
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 401
+[RACE] t=802 dst 3 r=R_RECV state=2
+1
+2
+[B] recv 402
+[B] recv3
+ 403
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 404
+[5
+B] recv 405
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 406
+1
+2
+3
+6
+[B] re7
+cv 407
+[B] recv 4088
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 409
+[B] recv 0
+410
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] rec1
+2
+3
+v 1
+411
+2
+[B] recv 412
+[B] 3
+recv 413
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 414
+[B] 5
+recv 415
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec6
+v 416
+[B] recv 417
+7
+[B] rec8
+v 418
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 419
+0
+[B] recv 420
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] 2
+3
+1
+recv 421
+[B] r2
+ecv 422
+[B] recv 423
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[4B] recv 424
+
+5
+[B] recv 425
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] r1ecv 426
+
+2
+3
+6
+7
+[B] recv 427
+[B] r8
+ecv 428
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv9
+ 429
+[B] recv 430
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 431
+2
+3
+1
+[B] recv 4322
+
+3
+[B] recv 433
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 434
+[B] re5
+cv 435
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re6
+cv 436
+[B] 7
+recv 437
+[B] r8
+ecv 438
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 439
+0
+[B] recv 440
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B]1 recv 441
+
+[B] rec2
+v 442
+[B] re3
+cv 443
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 444
+[B] recv 45
+45
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 446
+[B] r7
+ecv 447
+[B] re8
+cv 448
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re9
+cv 449
+[0
+B] recv 450
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv3
+1
+ 451
+[B] rec2
+v 452
+[B] rec3
+v 453
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+454
+[B] recv 455
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 46
+56
+[B] recv 7
+457
+[B8
+] recv 458
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 459
+9
+[B] recv 460
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1[
+B] recv 461
+[B] recv 42
+62
+[B] recv 4633
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 464
+[B] recv 465
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 466
+[B] recv 7
+467
+[B]8
+ recv 468
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[9
+B] recv 469
+[0
+B] recv 470
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 3
+1
+471
+2
+[B] recv 472
+3
+[B] recv 473
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+474
+[B] recv 475
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 4726
+
+3
+6
+[B] 7
+recv 477
+[B] 8
+recv 478
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec9
+v 479
+[B] recv 0
+480
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 481
+[B] recv 4822
+
+[B] recv 483
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 484
+[B] 5
+recv 485
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] re1cv 486
+
+2
+3
+6
+[B] recv 7
+487
+[B8
+] recv 488
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 489
+0
+[B] recv 490
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] 1
+2
+3
+rec1
+v 491
+2
+[B] recv 492
+3
+[B] recv 493
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 494
+4
+[B] recv 495
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] r1
+2
+3
+ecv 496
+6
+[B] recv 4977
+
+[B] recv 498
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 499
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[TEST] task 6 убит из ядра (дрилл фазы C)
+[TEST] событие смерти task 6 → супервизор
+[SUP] svc#7: task 6 reason=1 restart #1/3
+[ELF] virq-rebuild: source=initrd ptr=0x460091a0 len=4856
+[ELF] virq: magic ok, entry 0x200000000, 4856 байт
+[ELF] virq: PT_LOAD off=0x1000 va=0x200000000 filesz=104 memsz=104
+mmu: task 6 tables L1=0x4027e000 L2=0x4027f000 L3=0x40280000
+[USER] virq восстановлен (slot 6)
+[GRANT] CAP_IRQ: task 6 → IntID 33 (из манифеста)
+[SUP] task 6 restarted
+[B] recv 500
+[MMIO] svc#6: task 6 map VA=0x200040000 PA=0x9000000 OK (1 pages)
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 501
+1
+2
+[B] recv 502
+[B] rec3
+v 503
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 504
+[B] recv 505
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=1012 dst 3 r=R_RECV state=2
+[B] recv 56
+06
+7
+[B] recv 507
+8
+[B] recv 508
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 5099
+
+[B] recv 510
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 5111
+
+2
+[B] recv 512
+3
+[B] recv 513
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 514
+5
+[B] recv 515
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[
+B]6
+ recv 516
+[B] recv 517
+7
+8
+[B] recv 518
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 519
+9
+[B] recv 50
+20
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] re2
+3
+cv 521
+1
+[B] rec2
+v 522
+3
+[B] recv 523
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 524
+5
+[B] recv 525
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=1052 dst 3 r=R_RECV state=2
+[B] recv 526
+6
+7
+[B] recv 527
+[B] recv 5288
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+529
+[B] recv 530
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B3
+] 1
+recv 531
+2
+[B] recv 532
+[B] recv 533
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 534
+[B] recv 535
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] rec
+v 532
+3
+6
+6
+[B] recv 537
+7
+[B] recv 538
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re9
+cv 539
+[B] r0
+ecv 540
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[2
+3
+1
+B] recv 541
+[B] recv 5422
+
+3
+[B] recv 543
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 4
+recv 544
+[B]5
+ recv 545
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv6
+ 546
+[B] 7
+recv 547
+8
+[B] recv 548
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+549
+0
+[B] recv 550
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 551
+[B] recv 552
+2
+[B] recv 3
+553
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4cv 
+554
+[B] re5
+cv 555
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] r2
+3
+ecv 6556
+
+7
+[B] recv 557
+[B] recv 558
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 559
+[B] recv 560
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 53
+1
+61
+2
+[B] recv 562
+[B] recv 3
+563
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 564
+[B] recv 5
+565
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 566
+[B] recv 7
+567
+[B] recv 568
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B9
+] recv 569
+[B] r0
+ecv 570
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=1142 dst 3 r=R_RECV state=2
+[B] recv 51
+71
+[B] recv 5722
+
+[B] recv 573
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 574
+5
+[B] recv 575
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=1152 dst 3 r=R_RECV state=2
+[B]6
+ recv 576
+[B7
+] recv 577
+8
+[B] recv 578
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 579
+9
+[0
+B] recv 580
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 581
+2
+3
+1
+[B] recv 2
+582
+[B] recv 583
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 584
+[B] recv5
+ 585
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 586
+[B] recv7
+ 587
+[B] recv 58
+88
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+589
+[B] recv 590
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 591
+3
+1
+2
+[B] recv 592
+3
+[B] recv 593
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 594
+5
+[B] recv 595
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 596
+6
+7
+[B] recv 597
+8
+[B] recv 598
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+599
+[B] rec0
+v 600
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 601
+2
+[B] recv 602
+[B] recv 603
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 604
+[B] recv 605
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 606
+6
+[B] recv 607
+7
+[B] recv8
+ 608
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B9
+] recv 609
+0
+[B] recv 610
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv2
+ 611
+3
+1
+2
+[B] recv 612
+[B] recv 613
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 614
+4
+5
+[B] recv 615
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 616
+[B] 7
+recv 617
+[B] recv 6188
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B9
+] recv 619
+[B] recv 60
+20
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 621
+1
+[B] recv 622
+2
+3
+[B] recv 623
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 624
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[5
+B] recv 625
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[3
+6
+B] recv 626
+7
+[B] recv 627
+[B] recv 6828
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 629
+9
+[B] recv 630
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 631
+1
+2
+3
+1
+[B] recv 632
+2
+3
+[B] recv 633
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 634
+[B] recv 635
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 636
+3
+6
+[B] recv7
+ 637
+[B] recv 8638
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+639
+[B] recv 60
+40
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[3
+1
+B] recv 641
+[B] recv 642
+2
+3
+[B] recv 643
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 644
+[B] recv 645
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[B] recv 
+6
+646
+7
+[B] recv 647
+[B] recv 6488
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B]9
+ recv 649
+[B] 0
+recv 650
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 651
+1
+2
+3
+1
+[B] recv 652
+2
+[3
+B] recv 653
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 654
+5
+[B] recv 655
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=1312 dst 3 r=R_RECV state=2
+6
+[B] recv 656
+[7
+B] recv 657
+[8
+B] recv 658
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re9
+cv 659
+[B] rec0
+v 660
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 661
+[B] recv 2
+662
+[B] recv 663
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 664
+[B] rec5
+v 665
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 666
+6
+[B] recv 7
+667
+[B] recv 668
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 669
+[B] recv 670
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 671
+[B] r2
+ecv 672
+3
+[B] recv 673
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 6744
+
+5
+[B] recv 675
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 676
+6
+[B] recv 677
+7
+8
+[B] recv 678
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 679
+9
+[B] recv 680
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] r2
+3
+1
+ecv 681
+[B] recv 682
+2
+[B] recv 683
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[4
+B] recv 684
+[B] rec5
+v 685
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 686
+6
+7
+[B] recv 687
+[B] recv 8
+688
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec9
+v 689
+0
+[B] recv 690
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 691
+1
+[B] recv 692
+2
+[B] 3rec
+v 693
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 694
+5
+[B] recv 695
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 696
+[B]7
+ recv 697
+[B] recv 698
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 699
+[B] 0
+recv 700
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] re2
+3
+cv 701
+1
+2
+[B] recv 702
+3
+[B] recv 703
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 704
+4
+5
+[B] recv 705
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] re3
+cv 706
+6
+7
+[B] recv 707
+[8
+B] recv 708
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+709
+0
+[B] recv 710
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 711
+1
+[B] recv 712
+2
+[B] re3
+cv 713
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 7144
+
+5
+[B] recv 715
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 716
+6
+[B] recv 717
+7
+[B] recv 78
+18
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 719
+[B] recv 7200
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 721
+1
+2
+3
+1
+2
+[B] recv 722
+3
+[B] recv 723
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 724
+5
+[B] recv 725
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B]6 re
+cv 726
+[B] recv 7
+727
+[B] re8
+cv 728
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 729
+[B] re0
+cv 730
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 731
+[B] recv 732
+2
+[B] recv 3
+733
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 734
+[B] r5
+ecv 735
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 6
+736
+7
+[B] recv 737
+[B] recv 7388
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re9
+cv 739
+[B] recv 7400
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 741
+2
+[B] recv 742
+[B] recv 743
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 744
+[5
+B] recv 745
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 746
+[B] recv 7
+747
+[B] recv 748
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+749
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+0
+[B] recv 750
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 751
+2
+3
+1
+[B] recv 7522
+
+[B] rec3
+v 753
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 754
+4
+[B] recv 755
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=1512 dst 3 r=R_RECV state=2
+[B] recv 756
+6
+7
+[B] recv 757
+8
+[B] recv 758
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 759
+0
+[B] recv 760
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 761
+[B] recv 762
+2
+[B] recv 763
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 764
+4
+[B] re5
+cv 765
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec6
+v 766
+7
+[B] recv 767
+[B] recv 768
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 769
+[B] recv 770
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 771
+1
+2
+3
+1
+[B] recv 772
+2
+[B] recv 7733
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 774
+4
+[B] re5
+cv 775
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] 2
+3
+6
+recv 776
+[B] recv 777
+7
+8
+[B] recv 778
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 779
+[B] re0
+cv 780
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 7811
+
+[B] recv 782
+2
+[B] recv 73
+83
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 784
+[B] recv 5785
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 786
+6
+[B] recv 7
+787
+[B] recv 788
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 789
+9
+[B] recv 790
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 791
+[B]2
+ recv 792
+[B] recv 7933
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 794
+4
+[B] re5
+cv 795
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec6
+v 796
+[B] 7
+recv 797
+[B] recv 798
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 799
+9
+[B] recv 800
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 801
+3
+1
+[2
+B] recv 802
+[B] recv 803
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 804
+4
+[B] recv 805
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=1612 dst 3 r=R_RECV state=2
+[6
+B] recv 806
+[B] r7
+ecv 807
+[B] recv 808
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 89
+09
+[B] re0
+cv 810
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 811
+1
+[B] recv 2
+812
+[B] recv 813
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 814
+[B] r5
+ecv 815
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 816
+[B] re7
+cv 817
+[8
+B] recv 818
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 819
+9
+[B] recv 8200
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B
+2
+3
+1
+] recv 821
+[B] recv 2
+822
+3
+[B] recv 823
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 824
+5
+[B] recv 825
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 6
+recv 826
+[B7
+] recv 827
+[B] recv 828
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 829
+[B] recv 8300
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 831
+1
+2
+[B] recv 832
+[B] recv 83
+33
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 834
+5
+[B] recv 835
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 836
+6
+[B] recv 87
+37
+[B] re8
+cv 838
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 839
+0
+[B] recv 840
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[1
+B] recv 841
+[B] r2
+ecv 842
+[B] recv 843
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 844
+4
+[B] re5
+cv 845
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 846
+7
+[B] recv 847
+8
+[B] recv 848
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 849
+[B] recv 850
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=1702 dst 3 r=R_RECV state=2
+1
+[B] recv 851
+[B] recv 852
+2
+[3
+B] recv 853
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 854
+5
+[B] recv 855
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 853
+6
+6
+[B] recv 857
+7
+8
+[B] recv 858
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv9
+ 859
+[B] re0cv 860
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 2
+3
+861
+1
+[B] recv 862
+2
+[B] recv 863
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 864
+[B] 5
+recv 865
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re6
+cv 866
+7
+[B] recv 867
+[B] recv 8
+868
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+869
+[B] recv 0
+870
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B]1
+ recv 871
+[B] recv 872
+2
+[B] recv 8733
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 874
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[B]5
+ recv 875
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 876
+[B] recv 877
+7
+[B] recv 878
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv9
+ 879
+[B] recv 880
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] re3
+1
+cv 881
+[B] recv 82
+82
+3
+[B] recv 883
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 884
+[B] recv 885
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 886
+6
+[B] recv 887
+7
+[8
+B] recv 888
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 889
+9
+[B] recv0
+ 890
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 891
+[B] recv 892
+2
+3
+[B] recv 893
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+894
+5
+[B] recv 895
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] 2
+3
+6
+recv 896
+7
+[B] recv 897
+[B] recv 898
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 899
+9
+[B] 0
+recv 900
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re1
+cv 901
+2
+[B] recv 902
+[B] recv 3
+903
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 904
+[B] recv5
+ 905
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=1812 dst 3 r=R_RECV state=2
+[B] recv 906
+6
+[B] recv 97
+07
+[B8
+] recv 908
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 909
+9
+0
+[B] recv 910
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv3
+ 91
+11
+2
+[B] recv 912
+[B] recv 9133
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+914
+5
+[B] recv 915
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[6
+B] recv 916
+[B] recv7
+ 917
+[B] r8
+ecv 918
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re9
+cv 919
+[B] rec0
+v 920
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 921
+1
+2
+[B] recv 922
+3
+[B] recv 923
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 924
+[B] recv 925
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6[B] r
+ecv 926
+7
+[B] recv 927
+[B] recv 928
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec9
+v 929
+[B] recv 930
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 931
+1
+[B] rec2
+v 932
+[B] recv 933
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 934
+[B]5
+ recv 935
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 936
+6
+[B] recv 937
+7
+[B] re8
+cv 938
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 939
+9
+0
+[B] recv 940
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[B] recv 941
+
+1
+[B] recv 9422
+
+3
+[B] recv 943
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 944
+4
+5
+[B] recv 945
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 946
+[B] recv 947
+7
+[B] r8
+ecv 948
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 949
+[B] recv 950
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[2
+3B] recv 
+951
+1
+[B] recv 952
+2
+[B] 3recv 9
+53
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 4
+recv 954
+[B] rec5
+v 955
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[6
+B] recv 956
+7
+[B] recv 957
+[B] recv 8958
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 959
+9
+0
+[B] recv 960
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 961
+1
+2
+[B] recv 962
+3
+[B] recv 963
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 964
+4
+[B] recv 5
+965
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 966
+[B] recv 967
+7
+8
+[B] recv 968
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 969
+[B] recv 970
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 971
+3
+[RACE] t=1942 dst 3 r=R_RECV state=2
+1
+2
+[B] recv 972
+[B] recv 3
+973
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 974
+4
+[B] recv 975
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[6
+B] recv 976
+7[B] r
+ecv 977
+[B] r8ecv 9
+78
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 979
+[B] recv 90
+80
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 981
+1
+2
+[B] recv 982
+[B] recv 983
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 984
+5
+[B] recv 985
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv1
+ 9862
+
+3
+6
+[B] rec7
+v 987
+[B] recv 988
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 989
+[B0
+] recv 990
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1
+991
+[B] r2
+ecv 992
+[B] recv 3
+993
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 994
+4
+[B] re5
+cv 995
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv1
+2
+3 
+6
+996
+7
+[B] recv 997
+8
+[B] recv 998
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 999
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[TEST] task 6 убит из ядра (дрилл фазы C)
+[TEST] событие смерти task 6 → супервизор
+[SUP] svc#7: task 6 reason=1 restart #1/3
+[ELF] virq-rebuild: source=initrd ptr=0x460091a0 len=4856
+[ELF] virq: magic ok, entry 0x200000000, 4856 байт
+[ELF] virq: PT_LOAD off=0x1000 va=0x200000000 filesz=104 memsz=104
+mmu: task 6 tables L1=0x4027e000 L2=0x4027f000 L3=0x40280000
+[USER] virq восстановлен (slot 6)
+[GRANT] CAP_IRQ: task 6 → IntID 33 (из манифеста)
+[SUP] task 6 restarted
+[B] recv 1000
+[MMIO] svc#6: task 6 map VA=0x200040000 PA=0x9000000 OK (1 pages)
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1001
+[B] recv 1002
+2
+[B] recv 1003
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1004
+4
+[B] recv 5
+1005
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[B] rec
+6
+v 1006
+[B] recv 7
+1007
+[B] recv 18008
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 109
+09
+[B] recv 10100
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[B] recv 10
+1
+11
+[B]2
+ recv 1012
+3
+[B] recv 1013
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1014
+4
+[B] recv 1015
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 10136
+
+6
+[B] recv7
+ 1017
+8
+[B] recv 1018
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1019
+[B] recv0
+ 1020
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1021
+[RACE] t=2042 dst 3 r=R_RECV state=2
+1
+[2
+B] recv 1022
+[B] recv 1023
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 14
+024
+[B] recv 1025
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] re3
+cv 1026
+6
+[B] recv 1027
+7
+8
+[B] recv 1028
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1029
+9
+0
+[B] recv 1030
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1031
+2
+[B] recv 1032
+3
+[B] recv 1033
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 1034
+[B] recv 5
+1035
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1036
+6
+[B] recv7
+ 1037
+[B] recv 1038
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re9
+cv 1039
+0
+[B] recv 1040
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1041
+1
+[B] recv 1042
+2
+[B] re3
+cv 1043
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1044
+4
+5
+[B] recv 1045
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1046
+[B] recv 10477
+
+[B] recv 18
+048
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 1049
+[B] recv 1050
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1051
+[2
+B] recv 1052
+3
+[B] recv 1053
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1054
+[B] r5
+ecv 1055
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2[B] 
+3
+recv 1056
+6
+[B] recv 1057
+7
+[B]8
+ recv 1058
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 10599
+
+[B] recv 0
+1060
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1061
+[B] recv 1062
+2
+3
+[B] recv 1063
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1064
+[5
+B] recv 1065
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[B] rec
+v 1066
+6
+[7
+B] recv 1067
+[B] 8
+recv 1068
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv9
+ 1069
+[B] r0
+ecv 1070
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=2142 dst 3 r=R_RECV state=2
+[1
+B] recv 1071
+[B] recv 10722
+
+[B] rec3v 
+1073
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 4
+recv 1074
+5
+[B] recv 1075
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1076
+1
+2
+3
+6
+[B] recv 1077
+7
+8
+[B] recv 1078
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1079
+[B] recv 0
+1080
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1081
+1
+[B] re2
+cv 1082
+[B] recv 13
+083
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1084
+[B5
+] recv 1085
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1086
+6
+[B] r7
+ecv 1087
+[B] recv 1088
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1089
+[B] re0cv 1090
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 11
+091
+2
+[B] recv 1092
+[B] recv 1093
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 1094
+[B] rec5
+v 1095
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1096
+1
+2
+3
+6
+[B] recv 10977
+
+8
+[B] recv 1098
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+1099
+[B] r0
+ecv 1100
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1101
+[B]2
+ recv 1102
+[B] recv 1103
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1104
+[5
+B] recv 1105
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 1106
+2
+3
+6
+[B] r7
+ecv 1107
+[B] 8
+recv 1108
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1109
+9
+[B] rec0
+v 1110
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[1
+B] recv 1111
+[B] re2
+cv 1112
+[B] recv3 
+1113
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B4
+] recv 1114
+[B] recv5
+ 1115
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1116
+[B] re7
+cv 1117
+[B] recv 1118
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1119
+[B] recv0
+ 1120
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1121
+1
+2
+3
+1
+[B] r2
+ecv 1122
+3
+[B] recv 1123
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1124
+4
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[B] recv 5
+1125
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[1
+B] recv 1126
+2
+3
+6
+[B] recv 1127
+7
+[B8
+] recv 1128
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1129
+[B] recv 0
+1130
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] recv 1131
+
+2
+3
+1
+[B] recv 1132
+2
+[B] recv3
+ 1133
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 1134
+[B] re5
+cv 1135
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1136
+7
+[B] recv 1137
+[B]8
+ recv 1138
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+1139
+[B] recv0
+ 1140
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[1
+B] recv 1141
+2
+[B] recv 1142
+[3B]
+ recv 1143
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+1144
+[B] recv 1145
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 1146
+2
+3
+6
+7
+[B] recv 1147
+[B] re8
+cv 1148
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B]9
+ recv 1149
+[B] 0
+recv 1150
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 11511
+
+2
+3
+1
+2
+[B] recv 1152
+[3
+B] recv 1153
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1154
+[B] rec5
+v 1155
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re6cv 1156
+
+[7B] recv 
+1157
+[B] recv 11588
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 1159
+[B] recv 11600
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1161
+1
+[B] recv 112
+62
+[B] recv 1163
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1164
+4
+[B] recv 1165
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1166
+[B] rec7
+v 1167
+8
+[B] recv 1168
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1169
+9
+[B] recv 1170
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] rec1
+v 1171
+2
+3
+1
+[B] 2
+recv 1172
+[B] re3
+cv 1173
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 1174
+[B] recv 1175
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1176
+[B] recv 7
+1177
+[B] recv 1178
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 11799
+
+[B] recv 1180
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 1181
+2
+3
+1
+[B] rec2
+v 1182
+[B] rec3
+v 1183
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1184
+[B] rec5
+v 1185
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1186
+6
+7
+[B] recv 1187
+[B8
+] recv 1188
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1189
+[B] recv 10
+190
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[1
+B] recv 1191
+[B] recv 11922
+
+[3
+B] recv 1193
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[4
+B] recv 1194
+[B] recv 1195
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1196
+[B] recv 7
+1197
+[B] recv 1198
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 1199
+[B0
+] recv 1200
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=2402 dst 3 r=R_RECV state=2
+[B] recv 1201
+1
+2
+[B] recv 1202
+[B] recv 3
+1203
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r4
+ecv 1204
+[B] recv 1205
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B]6 recv 
+1206
+[B] r7
+ecv 1207
+[B] recv 8
+1208
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9[B
+] recv 1209
+[B] recv 1210
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1211
+1
+[B] recv 12
+212
+[B] recv 1213
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1214
+[B] 5
+recv 1215
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv6
+ 1216
+[B] r7
+ecv 1217
+8
+[B] recv 1218
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 91219
+
+[B] recv 12200
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1221
+1
+2
+3
+1
+2
+[B] recv 1222
+[B] recv 1223
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1224
+4
+5
+[B] recv 1225
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2[B] rec
+3
+6
+v 1226
+[B] recv 127
+27
+[B] r8
+ecv 1228
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1229
+[B] recv 12300
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1231
+1
+[B] recv 1232
+2
+3
+[B] recv 1233
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B]4
+ recv 1234
+5
+[B] recv 1235
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv6
+ 1236
+[B] recv 1237
+7
+[B] recv 1238
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 1239
+0
+[B] recv 1240
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[3
+B] recv 1241
+1
+2
+[B] recv 1242
+[3
+B] recv 1243
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 1244
+[B] recv 1245
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re6
+cv 1246
+[B] recv 1247
+7
+[B]8 recv 
+1248
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 1249
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[B] recv 12500
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1251
+[B] recv 1252
+2
+[B] rec3
+v 1253
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1254
+[B] recv 12555
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=2512 dst 3 r=R_RECV state=2
+[B] recv 1256
+6
+[B] rec7
+v 1257
+[B] r8
+ecv 1258
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re9
+cv 1259
+[B] recv 1260
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1261
+1
+[B] r2
+ecv 1262
+[B] recv 12633
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 1264
+5
+[B] recv 1265
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1266
+6
+[B] rec7
+v 1267
+[B] re8
+cv 1268
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1269
+0
+[B] recv 1270
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1271
+2
+[B] recv 1272
+3
+[B] recv 1273
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 1274
+[B] recv 1275
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1276
+[B] recv 12777
+
+[B] recv 1278
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1279
+9
+[B] re0
+cv 1280
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1281
+1
+2
+3
+1
+[B] recv 2
+1282
+3[
+B] recv 1283
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1284
+[B] recv 1285
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1286
+6
+[7
+B] recv 1287
+[B] recv 1288
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1289
+[B] recv 1290
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 1rec
+v 1291
+[B] recv 2
+1292
+[B] recv 1293
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1294
+[B] r5
+ecv 1295
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1296
+[B] recv 7
+1297
+[B] recv 1298
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 1299
+[B] recv 0
+1300
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 13011
+
+[B2
+] recv 1302
+[B] recv 1303
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 1304
+5
+[B] recv 1305
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1306
+[B] 7
+recv 1307
+[B] r8
+ecv 1308
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1309
+9
+[B] recv 13010
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[B] recv 1311
+
+1
+[B] recv 1312
+2
+3
+[B] recv 1313
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1314
+4
+[B]5
+ recv 1315
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec6
+v 1316
+[7
+B] recv 1317
+[B] recv 8
+1318
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1319
+[B] r0
+ecv 1320
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 1
+recv 1321
+[B] rec2v 1322
+
+[B] recv 1323
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[4
+B] recv 1324
+[B] recv5
+ 1325
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 133
+6
+26
+[B] recv 13277
+
+[8
+B] recv 1328
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1329
+9
+[B] recv 1330
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[1
+B] recv 1331
+[B] re2
+cv 1332
+[B] recv 1333
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1334
+4
+[B] recv 1335
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1336
+7
+[B] recv 1337
+[B] recv8
+ 1338
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1339
+9
+[B] r0
+ecv 1340
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] 2
+recv 3
+1341
+1
+[B] recv 2
+1342
+[3
+B] recv 1343
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1344
+4
+[B] recv 1345
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] recv 1346
+
+2
+3
+6
+[B] recv 137
+47
+[B] recv 1348
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 1349
+[B] recv 1350
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 1
+recv 1351
+[B] 2
+recv 1352
+[B] recv 13
+353
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1354
+4
+5
+[B] recv 1355
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=2712 dst 3 r=R_RECV state=2
+[B] recv 1356
+6
+[B] recv 7
+1357
+8
+[B] recv 1358
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 1359
+[B] 0
+recv 1360
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1[B] recv 1361
+
+[2
+B] recv 1362
+[3
+B] recv 1363
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1364
+5
+[B] recv 1365
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1366
+7
+[B] recv 1367
+8
+[B] recv 1368
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1369
+[B] recv0
+ 1370
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[1
+B] recv 1371
+[B] recv 1372
+2
+[B] rec3
+v 1373
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 134
+74
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[5
+B] recv 1375
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1376
+[RACE] t=2752 dst 3 r=R_RECV state=2
+6
+[B] recv7
+ 1377
+[8
+B] recv 1378
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1379
+9
+[0
+B] recv 1380
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1
+1381
+[B] recv 2
+1382
+[B] recv 133
+83
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+1384
+[B] recv 1385
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1386
+7
+[B] recv 1387
+[B] 8
+recv 1388
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1389
+[B] r0
+ecv 1390
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=2782 dst 3 r=R_RECV state=2
+[B] recv 1391
+[B] recv 1392
+2
+1
+[B] recv 13
+393
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1394
+4
+5
+[B] recv 1395
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1396
+1
+2
+3
+6
+[B] re7
+cv 1397
+[B] recv 1398
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1399
+9
+[B] recv 14000
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1401
+[B] recv 1402
+2
+[B] recv 1403
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 14044
+
+[B] recv 5
+1405
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] rec
+v 1406
+2
+3
+6
+7
+[B] recv 1407
+[B] recv 1408
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 14099
+
+[B] rec0
+v 1410
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1411
+1
+[B] recv 1412
+2
+3
+[B] recv 1413
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+1414
+5
+[B] recv 1415
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] 2
+recv 1416
+3
+6
+[B] recv 1417
+7
+[B] r8
+ecv 1418
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[RACE] t=2837 dst 3 r=R_RECV state=2
+3
+9
+[B] recv 1419
+[B] recv 1420
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] r1
+ecv 1421
+2
+3
+1
+[2
+B] recv 1422
+[B] recv 3
+1423
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 14244
+
+[5
+B] recv 1425
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=2852 dst 3 r=R_RECV state=2
+[B] r6
+ecv 1426
+7
+[B] recv 1427
+[B] recv 14288
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 1429
+[B] recv 140
+30
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] r1
+2
+ecv 13
+41
+31
+2
+[B] recv 1432
+[B] recv 1433
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 1434
+[B] 5
+recv 1435
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv2
+3
+6
+ 1436
+[B] recv 1437
+7
+8
+[B] recv 1438
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1439
+[B] recv 1440
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1
+14412
+
+3
+1
+[B2
+] recv 1442
+[B] recv 1443
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 1444
+[B] recv 15
+445
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=2892 dst 3 r=R_RECV state=2
+[B] r6
+ecv 1446
+7
+[B] recv 1447
+[B] recv 1448
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1449
+[B] recv 1450
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1451
+1
+[B] recv2
+ 1452
+[B] recv 3
+1453
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B4
+] recv 1454
+5
+[B] recv 1455
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1456
+[B] recv 1457
+7
+8
+[B] recv 1458
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec9
+v 1459
+[B] recv 1460
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1461
+1
+[B] r2
+ecv 1462
+[B] 3
+recv 1463
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 1464
+5
+[B] recv 1465
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B]6
+ recv 1466
+[B] recv 1467
+7
+[8
+B] recv 1468
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1469
+0
+[B] recv 1470
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 1
+recv 1471
+[B] recv 2
+1472
+[B] r3
+ecv 1473
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1474
+4
+5
+[B] recv 1475
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=2952 dst 3 r=R_RECV state=2
+[B] r6
+ecv 1476
+[B] 7
+recv 1477
+[B]8
+ recv 1478
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec9
+v 1479
+[B] recv 10
+480
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1481
+[B] recv 1482
+2
+[B] rec3
+v 1483
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1484
+[B5
+] recv 1485
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 1486
+2
+3
+6
+[B] r7
+ecv 1487
+[B] rec8
+v 1488
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 1489
+0
+[B] recv 1490
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] re1
+2
+3
+1
+cv 1491
+[B] recv 1492
+2
+[B] recv 1493
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 144
+94
+[B] recv 1495
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1496
+[7
+B] recv 1497
+[B] 8
+recv 1498
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1499
+9
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[TEST] task 6 убит из ядра (дрилл фазы C)
+[TEST] событие смерти task 6 → супервизор
+[SUP] svc#7: task 6 reason=1 restart #1/3
+[ELF] virq-rebuild: source=initrd ptr=0x460091a0 len=4856
+[ELF] virq: magic ok, entry 0x200000000, 4856 байт
+[ELF] virq: PT_LOAD off=0x1000 va=0x200000000 filesz=104 memsz=104
+mmu: task 6 tables L1=0x4027e000 L2=0x4027f000 L3=0x40280000
+[USER] virq восстановлен (slot 6)
+[GRANT] CAP_IRQ: task 6 → IntID 33 (из манифеста)
+[SUP] task 6 restarted
+[B] recv 1500
+[MMIO] svc#6: task 6 map VA=0x200040000 PA=0x9000000 OK (1 pages)
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 1501
+3
+1
+[B] recv 2
+1502
+[B] recv 1503
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 1504
+[B] re5
+cv 1505
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] recv 
+15062
+3
+
+6
+7
+[B] recv 1507
+[B] recv 1508
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1509
+9
+[B] recv 0
+1510
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] rec1
+v 1511
+2
+3
+1
+2
+[B] recv 1512
+3
+[B] recv 1513
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 15144
+
+[B] re5
+cv 1515
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=3032 dst 3 r=R_RECV state=2
+[B6
+] recv 1516
+7
+[B] recv 1517
+8
+[B] recv 1518
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1519
+[B] re0
+cv 1520
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1521
+[B] recv 1522
+2
+[B] recv 1523
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1524
+[B] recv 1525
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1526
+[B] rec7
+v 1527
+[B] recv 15288
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+1529
+[B] r0
+ecv 1530
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1531
+[B] recv 1532
+2
+[B] r3
+ecv 1533
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1534
+[B] recv 1535
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] re
+cv 1536
+2
+3
+6
+[B] recv7 
+1537
+[B] recv 15388
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 91539
+
+0
+[B] recv 1540
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 15411
+
+[B] recv 1542
+2
+[B] r3
+ecv 1543
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1544
+[B] recv 15455
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1546
+6
+[B] recv7
+ 1547
+[B] 8
+recv 1548
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+1549
+[B] re0
+cv 1550
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1551
+1
+2
+3
+1
+[B] recv 1552
+2
+[B] recv 3
+1553
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1554
+4
+[B] recv 1555
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1556
+[B] recv 7
+1557
+[B] recv 158
+58
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 159
+59
+[B] recv 1560
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1561
+[B] r2
+ecv 1562
+3
+[B] recv 1563
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1564
+4
+[B] recv 15655
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=3132 dst 3 r=R_RECV state=4
+6
+[B] recv 1566
+[B] recv 1567
+7
+[B] recv 1568
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 15699
+
+0
+[B] recv 1570
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2[B]
+ recv 3
+1571
+1
+[B] recv 1572
+2
+[B] 3
+recv 1573
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+1574
+5
+[B] recv 1575
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 16
+576
+[B] recv 7
+1577
+[B] recv 15788
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+1579
+[B] recv 01580
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=3162 dst 3 r=R_RECV state=2
+1
+[B] recv 1581
+[B] recv 1582
+2
+[B] r3
+ecv 1583
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 1584
+[B] rec5
+v 1585
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] r1
+e2
+cv 15863
+6
+
+[B] recv 1587
+7
+8
+[B] recv 1588
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 9
+recv 1589
+0
+[B] recv 1590
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv1
+ 1591
+2
+[B] recv 1592
+[B] recv 1593
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+1594
+[B] recv 1595
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1596
+6
+[B] recv 7
+1597
+[B] re8cv 
+1598
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re9
+cv 1599
+0
+[B] recv 1600
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1601
+2
+[B] recv 1602
+3
+[B] recv 1603
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1604
+4
+[5
+B] recv 1605
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=3212 dst 3 r=R_RECV state=2
+[B] re6
+cv 1606
+[B] recv 1607
+7
+[B] recv 8
+1608
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1609
+9
+[B] recv 1610
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B]1 recv 
+1612
+3
+11
+
+[B] recv 16122
+
+[B]3
+ recv 1613
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1614
+4
+[B] recv 15
+615
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=3232 dst 3 r=R_RECV state=2
+[B] recv 1616
+6
+[B] r7
+ecv 1617
+8
+[B] recv 1618
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1619
+9
+[B] recv 0
+1620
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=3242 dst 3 r=R_RECV state=2
+1
+[B] recv 1621
+[B] recv 16222
+
+[B] recv 3
+1623
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1624
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[B] r5ecv 
+1625
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1626
+6
+7
+[B] recv 1627
+8
+[B] recv 1628
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1629
+0
+[B] recv 1630
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1631
+1
+2
+3
+1
+[B] recv 1632
+2
+[B] recv 1633
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1634
+4
+5
+[B] recv 1635
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+[B] recv 1636
+1
+2
+3
+6
+[B] r7
+ecv 1637
+[B] recv 1638
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 1639
+[0
+B] recv 1640
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1641
+2
+[B] recv 1642
+3
+[B] recv 1643
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] 4
+recv 1644
+[B] 5recv 1645
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1646
+[B] recv 1647
+7
+[B]8
+ recv 1648
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+1649
+[B] recv 1650
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1651
+1
+2
+[B] recv 1652
+[B] recv 1653
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv4
+ 1654
+[B]5
+ recv 1655
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1656
+6
+[B] re7
+cv 1657
+[B] recv8
+ 1658
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B9
+] recv 1659
+[B] recv 16600
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1661
+[B] recv 12
+662
+[B]3
+ recv 1663
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1664
+[B] re5
+cv 1665
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1666
+7
+[B] recv 1667
+[B] r8
+ecv 1668
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec9
+v 1669
+0
+[B] recv 1670
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 16711
+
+2
+[B] recv 1672
+[B] recv 3
+1673
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+1674
+5
+[B] recv 1675
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1676
+[B] rec7
+v 1677
+[B] recv 1678
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1679
+0
+[B] recv 1680
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=3362 dst 3 r=R_RECV state=2
+[B] recv 1681
+1
+[B] 2
+recv 1682
+[B] recv3
+ 1683
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+1684
+5
+[B] recv 1685
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 16866
+
+[B] r7
+ecv 1687
+8
+[B] recv 1688
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+1689
+[B] recv 1690
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1691
+[B] recv 1692
+2
+[B] 3
+recv 1693
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+1694
+5
+[B] recv 1695
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1696
+6
+[B] recv 16977
+
+8
+[B] recv 1698
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+1699
+[B] recv 1700
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 1701
+2
+3
+1
+[2
+B] recv 1702
+[B] rec3
+v 1703
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 17044
+
+[B] recv5
+ 1705
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] re2
+3
+6
+cv 1706
+7[B
+] recv 1707
+[B8
+] recv 1708
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r9
+ecv 1709
+[B] 0
+recv 1710
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1711
+[B] recv 1712
+2
+[B] r3ecv 1
+713
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1714
+[B] 5
+recv 1715
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1716
+[B] r7
+ecv 1717
+[B] recv 1718
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1719
+[B] rec0
+v 1720
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv3 1721
+1
+
+[B2
+] recv 1722
+3
+[B] recv 1723
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1724
+4
+[B] 5
+recv 1725
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=3452 dst 3 r=R_RECV state=2
+[B] recv 1726
+6
+[B] r7
+ecv 1727
+[8B
+] recv 1728
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec9
+v 1729
+0
+[B] recv 1730
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[
+B2
+3
+] recv 1731
+1
+[B] recv 1732
+2
+3
+[B] recv 1733
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+1734
+5
+[B] recv 1735
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1736
+[B] recv 1737
+7
+[B] re8
+cv 1738
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1739
+9
+0
+[B] recv 1740
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1741
+[B] r2
+ecv 1742
+[B] recv 1743
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1744
+4
+5
+[B] recv 1745
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+[B] recv 2
+1746
+3
+6
+7
+[B] recv 1747
+8
+[B] recv 1748
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1749
+9
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[B] re0
+cv 1750
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1[B] re
+cv 1751
+[B] 2
+recv 1752
+[B] recv 17533
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 41754
+
+[B] recv 15
+755
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1756
+[B] recv 1757
+7
+[8
+B] recv 1758
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1759
+9
+0
+[B] recv 1760
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] r1
+ecv 1761
+2
+[B] recv 1762
+[B] recv 1763
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] re4
+cv 1764
+5
+[B] recv 1765
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1766
+6
+[B]7
+ recv 1767
+[B] recv 1768
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1769
+9
+[B] recv 17700
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] recv 1771
+3
+1
+[B] recv 2
+1772
+[B] 3
+recv 1773
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1774
+4
+[B] recv 1775
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1776
+[B] recv 7
+1777
+[B] recv 1778
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1779
+9
+[B] re0
+cv 1780
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1781
+[B] recv 12
+782
+[B] recv 3
+1783
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1784
+[B] recv 1785
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[B] recv 1786
+
+6
+[B] 7
+recv 1787
+[B] recv 1788
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1789
+9
+[B] recv 1790
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1791
+1
+[B] rec2
+v 1792
+[B] recv3
+ 1793
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 4
+1794
+5
+[B] recv 1795
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 6
+1796
+[B] recv 1797
+7
+[B] recv 17988
+
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1799
+[B] 0
+recv 1800
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec1
+v 1801
+2
+[B] recv 1802
+[3
+B] recv 1803
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] rec4
+v 1804
+5
+[B] recv 1805
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] rec
+v 1806
+2
+3
+[RACE] t=3612 dst 3 r=R_RECV state=2
+6
+7
+[B] recv 1807
+[B] recv 1808
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 18099
+
+[B] 0
+recv 1810
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3[B] recv 1811
+
+1
+[B] r2
+ecv 1812
+[B] recv 1813
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1814
+[B] re5
+cv 1815
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=3632 dst 3 r=R_RECV state=2
+[B] recv 6
+1816
+[7B] recv 1817
+
+[B] recv8
+ 1818
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1819
+9
+[B] recv 1820
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+[B] re3
+1
+cv 1821
+[B] recv 182
+22
+[B] recv 1823
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[4
+B] recv 1824
+[B] r5
+ecv 1825
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1826
+6
+[B] recv 1827
+7
+[8
+B] recv 1828
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[9
+B] recv 1829
+0
+[B] recv 1830
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1831
+[B] re2
+cv 1832
+[B] recv 3
+1833
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 14
+834
+[B] recv 1835
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 18366
+
+7
+[B] recv 1837
+[B] recv 1838
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1839
+9
+[B] recv 0
+1840
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1[B] re
+c2
+3
+1
+v 1841
+2
+[B] recv 1842
+[3
+B] recv 1843
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1844
+4
+[B] recv 1845
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1846
+[B] r7
+ecv 1847
+[B]8 rec
+v 1848
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 9
+1849
+[B] recv 1850
+0
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[RACE] t=3702 dst 3 r=R_RECV state=2
+[1
+B] recv 1851
+2
+[B] recv 1852
+[B] 3
+recv 1853
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1854
+[B] recv 1855
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1856
+[7
+B] recv 1857
+[B] recv 1858
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1859
+0
+[B] recv 1860
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1861
+[2
+B] recv 1862
+[B] recv 1863
+3
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1864
+�[B] recv 1865
+5
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+6
+[B] recv 1866
+[B] recv 7
+1867
+[B] recv 1868
+8
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+9
+[B] recv 1869
+0
+[B] recv 1870
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+1
+[B] recv 1871
+[B] recv 1872
+2
+3
+[B] recv 1873
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+4
+[B] recv 1874
+[IPC] t0 q=0 r=0 peer=0 pend=0x0
+[IPC] t1 q=0 r=1 peer=0 pend=0x0
+[IPC] t2 q=0 r=0 peer=0 pend=0x0
+[IPC] t3 q=0 r=1 peer=0 pend=0x0
+[IPC] t4 q=0 r=0 peer=0 pend=0x0
+[IPC] t5 q=0 r=1 peer=0 pend=0x0
+[IPC] t6 q=0 r=1 peer=0 pend=0x0
+[FRZ] t3 w30=0x0 w31=0x0 w32=0x200020018 w33=0x0 w34=0x200031000
+[B] r5
+ecv 1875
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 16
+876
+[B] r7
+ecv 1877
+8
+[B] recv 1878
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1879
+9
+0
+[B] recv 1880
+[U] svc#3 denied: task 2 token=99
+[SVC] denied: task 2 svc #6 (token 99)
+[U] svc#3 denied: task 2 ep=1
+1
+2
+3
+[B] recv 1
+1881
+QEMU: Terminated
+
