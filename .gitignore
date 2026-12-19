@@ -9,3 +9,4 @@ user-programs/target/
 
 # Сборочные артефакты
 kernel/target/
+*:Zone.Identifier

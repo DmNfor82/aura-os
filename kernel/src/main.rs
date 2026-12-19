@@ -33,17 +33,6 @@ macro_rules! trace {
 
 static PANICKED: AtomicBool = AtomicBool::new(false);
 
-
-const TOK_B:       u64 = 0;   // CAP_SEND → B (endpoint=1)
-const TOK_RECV:    u64 = 1;   // CAP_RECV
-
-#[allow(dead_code)]
-const TOK_LOG:  u64 = 2;
-const TOK_CONSOLE: u64 = 3;   // CAP_SEND → console (endpoint=3)
-
-const EP_B:       u64 = 1;
-const EP_CONSOLE: u64 = 3;
-
 global_asm!(include_str!("arch/aarch64/boot.S"));
 
 #[no_mangle]
@@ -72,77 +61,6 @@ fn panic(info: &PanicInfo) -> ! {
     loop { core::hint::spin_loop(); }
 }
 
-fn task_a() -> ! {
-    let mut n: u64 = 1;
-    loop {
-        trace!("[A] Итерация {}", n);
-
-        // 1. send(B, n) — TOK_B = slot 0, endpoint=1
-        let ok_b: u64;
-        unsafe {
-            core::arch::asm!("svc #3",
-                inout("x0") EP_B => ok_b,
-                in("x1") n,
-                in("x2") TOK_B);
-        }
-        if ok_b == crate::ipc::IPC_OK {
-            trace!("[A] sent {} to B", n);
-        }
-
-        // 2. send(console, n % 10) — одна цифра, чтобы add x1, x0, #48 дал '0'..'9'
-        let ok_c: u64;
-        unsafe {
-            core::arch::asm!("svc #3",
-                inout("x0") EP_CONSOLE => ok_c,
-                in("x1") n % 10,
-                in("x2") TOK_CONSOLE);
-        }
-        if ok_c == crate::ipc::IPC_OK {
-            trace!("[A] sent {} to console", n % 10);
-        }
-
-        unsafe { core::arch::asm!("svc #1", in("x0") 2); }
-        n += 1;
-        unsafe { core::arch::asm!("svc #0"); }
-    }
-}
-
-fn task_b() -> ! {
-    loop {
-        trace!("[B] Ожидание сообщения");
-        let m: u64;
-        let denied: u64;
-        unsafe {
-            core::arch::asm!("svc #4",
-                out("x0") m,
-                in("x1") TOK_RECV,
-                out("x2") denied);
-        }
-        if denied == 1 {
-            crate::println!("[B] recv denied, sleeping forever");
-            loop {
-                unsafe { core::arch::asm!("svc #1", in("x0") 1_000_000u64); }
-            }
-        }
-        crate::println!("[B] recv {}", m);
-        unsafe { core::arch::asm!("svc #0"); }
-    }
-}
-
-
-fn grant_task_a(id: usize) {
-    crate::caps::grant_send(id, 0, EP_B as usize);          // slot 0 → B
-    crate::caps::grant(id, 1, crate::caps::CAP_RECV, crate::caps::RIGHT_EXEC);
-    crate::caps::grant(id, 2, crate::caps::CAP_LOG,  crate::caps::RIGHT_EXEC);
-    crate::caps::grant_send(id, 3, EP_CONSOLE as usize);    // slot 3 → console
-}
-
-fn grant_task_b(id: usize) {
-    crate::ep::reassign(crate::ep::EP_B, id);   // 21b: владение endpoint'ом B
-    crate::caps::grant_send(id, 0, 1);
-    crate::caps::grant(id, 1, crate::caps::CAP_RECV, crate::caps::RIGHT_EXEC);
-    crate::caps::grant(id, 2, crate::caps::CAP_LOG,  crate::caps::RIGHT_EXEC);
-}
 
 #[no_mangle]
 pub extern "C" fn kernel_main() {
@@ -173,7 +91,8 @@ pub extern "C" fn kernel_main() {
             crate::pmm::reserve_range(img.base_pa, img.size as u64);
             initrd::store(img);
             println!("[INITRD] найден: PA=0x{:08x} size={}", img.base_pa, img.size);
-            for n in [b"u" as &[u8], b"console", b"sup", b"m"] {
+            // Шаг 27: ta/tb в списке проверки (диагностика наличия в образе).
+            for n in [b"u" as &[u8], b"console", b"sup", b"m", b"ta", b"tb"] {
                 match initrd::blob(&img, n) {
                     Some((pa, len)) => println!("[INITRD] {} @ 0x{:08x} size={}",
                         core::str::from_utf8(n).unwrap_or("?"), pa, len),
@@ -194,10 +113,9 @@ pub extern "C" fn kernel_main() {
     crate::smp::boot_secondary();
 
     // 23b: запуск программ — манифест из initrd, fallback — встроенный список.
-    // spawn_prog делает всё: кадры → ELF (каскад) → spawn → таблицы → привязка.
+    // Шаг 27: task_a/task_b переехали в user-space (PROG_TA/PROG_TB);
+    // ядерных задач A/B больше нет — ядро не знает о программах.
     crate::println!("[USER] Запуск программ...");
-    let ta = sched::spawn(task_a);
-    let tb = sched::spawn_on(task_b, 1);
 
     // 23c: реестр спавна — копии имён (без ловушек lifetime) + task id.
     let mut names: [[u8; 32]; 8] = [[0; 32]; 8];
@@ -214,6 +132,8 @@ pub extern "C" fn kernel_main() {
     let mut tvirq: Option<usize> = None;
     let mut tvrtc: Option<usize> = None;
     let mut tsup: Option<usize> = None;
+    let mut tta: Option<usize> = None;   // шаг 27
+    let mut ttb: Option<usize> = None;   // шаг 27
 
     // Путь 1: манифест из initrd.
     if let Some(img) = crate::initrd::get() {
@@ -239,6 +159,8 @@ pub extern "C" fn kernel_main() {
                             b"m"       => tm = Some(t),
                             b"virq"    => tvirq = Some(t),
                             b"vrtc"    => tvrtc = Some(t),
+                            b"ta"      => tta = Some(t),
+                            b"tb"      => ttb = Some(t),
                             _ => {}
                         }
                     }
@@ -250,6 +172,9 @@ pub extern "C" fn kernel_main() {
     }
 
     // Путь 2: fallback — встроенный список PROG_* (старый образ / нет образа).
+    // Шаг 27: ta/tb в fallback не входят — они стартуют только из нового
+    // манифеста (старый образ обязан доживать без них; fallback-условие
+    // ниже остаётся по трём исходным задачам).
     if tu.is_none() && tc.is_none() && tm.is_none() && tsup.is_none() {
         crate::println!("[MANIFEST] нет — fallback на встроенный список");
         tu   = Some(crate::user::spawn_prog(&crate::user::PROG_U,       0));
@@ -275,6 +200,8 @@ pub extern "C" fn kernel_main() {
     crate::supervisor::set_sup_id(tsup);
 
     // 23c: гранты — из initrd, каскад на builtin-таблицу. Один цикл на оба пути.
+    // Шаг 27: гранты A/B теперь из той же таблицы (SEND ep 1/ep 3, RECV);
+    // kernel-функции grant_task_a/b удалены вместе с задачами.
     let mut gsrc: &str = "builtin";
     let grants: &[crate::initrd::GrantEntry] = match crate::initrd::get()
         .and_then(|img| crate::initrd::grants(&img))
@@ -307,15 +234,11 @@ pub extern "C" fn kernel_main() {
     }
     crate::println!("[GRANT] применено: {} (источник: {})", nagranted, gsrc);
 
-    // 21b: владение endpoint'ом консоли (реестр endpoint'ов).
-    if let Some(tc) = tc {
-        crate::ep::reassign(crate::ep::EP_CONSOLE, tc);
-        crate::ep::dump();
-    }
-
-    // Гранты kernel-задач A и B — вне манифеста: A/B не user-программы.
-    grant_task_a(ta);
-    grant_task_b(tb);
+    // 21b: владение endpoint'ами — единообразно, оба из манифестного пути.
+    // Шаг 27: EP_B раньше прятался в grant_task_b — теперь явный вызов.
+    if let Some(tb) = ttb { crate::ep::reassign(crate::ep::EP_B, tb); }
+    if let Some(tc) = tc  { crate::ep::reassign(crate::ep::EP_CONSOLE, tc); }
+    crate::ep::dump();
 
     // MMIO-капа консоли — только если консоль запущена.
     if let Some(tc) = tc {
@@ -323,11 +246,15 @@ pub extern "C" fn kernel_main() {
             "caps: console CAP_MMIO missing");
     }
 
-    crate::supervisor::register(tb, task_b, Some(grant_task_b));
+    // Шаг 27: рестарт B — через user-механику (Prog + пере-грант из таблицы).
+    if let Some(tb) = ttb {
+        crate::supervisor::register_user(tb, &crate::user::PROG_TB,
+                                         crate::user::grants_tb);
+    }
 
     if let Some(tc) = tc { sched::start(tc); }
-    sched::start(tb);
-    sched::start(ta);
+    if let Some(tb) = ttb { sched::start(tb); }
+    if let Some(ta) = tta { sched::start(ta); }
     if let Some(tu) = tu { sched::start(tu); }
     if let Some(tm) = tm { sched::start(tm); }
     sched::start(tsup);
@@ -359,5 +286,4 @@ pub extern "C" fn kernel_main() {
     trace!("[INIT] Starting scheduler...");
     unsafe { core::arch::asm!("svc #0"); }
     loop { core::hint::spin_loop(); }
-
 }

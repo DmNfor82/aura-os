@@ -20,7 +20,6 @@ static CAPS_STATS: [AtomicU64; 4] = [
 
 const CAPS_PER_TASK: usize = 4;
 
-pub const CAP_LOG:  u8 = 1;
 pub const CAP_SEND: u8 = 2;
 pub const CAP_RECV: u8 = 3;
 pub const CAP_MMIO: u8 = 5;

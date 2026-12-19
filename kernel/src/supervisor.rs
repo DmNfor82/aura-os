@@ -1,6 +1,9 @@
 /* ============================================================
    src/supervisor.rs — шаг 20b + фаза C шага 22: супервизор как
-   EL0-процесс; рестарт kernel- И user-задач.
+   EL0-процесс; рестарт user-задач.
+   Шаг 28 (чистка): kernel-ветка снесена — с шага 27 ядерных задач
+   A/B нет, все супервизируемые задачи — user-space (SupEntry::
+   Kernel и register() удалены, grant_fn больше не нужен).
    Ядро владеет МЕХАНИЗМОМ: реестр, restart (svc#7), recovery (D1).
    EL0-супервизор владеет ИСПОЛНЕНИЕМ политики: блоб recv → svc#7.
    События: (REASON << 8) | task_id; маску id делает ядро в svc#7.
@@ -19,27 +22,19 @@ const MAX_RESTARTS: u32 = 3;
 const LEGIT_SLEEP_MAX: u64 = 10;
 const SUP_RECOVERY_MAX: u32 = 3;
 
-
-/// Способ рестарта. Kernel — фрейм на стеке ядра, вход — fn-указатель.
-/// User — блоб и таблицы пересобираются заново (kill_current их уже
-/// освободил), вход — VA из описи Prog, пере-грант — функция grants.
-#[derive(Copy, Clone)]
-enum SupEntry {
-    Kernel(fn() -> !),
-    User(&'static crate::user::Prog, fn(usize)),
-}
-
+/// Запись супервизируемой задачи: опись блоба + функция пере-гранта.
+/// Блоб и таблицы при рестарте пересобираются заново (kill_current их
+/// уже освободил), вход — VA из описи Prog.
 #[derive(Copy, Clone)]
 struct Supervised {
-    entry:      Option<SupEntry>,
-    grant_fn:   Option<fn(usize)>,   // для Kernel-задач (как было)
+    entry:      Option<(&'static crate::user::Prog, fn(usize))>,
     restarts:   u32,
     supervised: bool,
     reported:   bool,   // одно событие на эпизод падения (20a)
 }
 
 static mut TABLE: [Supervised; MAX_TASKS] = [Supervised {
-    entry: None, grant_fn: None, restarts: 0, supervised: false, reported: false,
+    entry: None, restarts: 0, supervised: false, reported: false,
 }; MAX_TASKS];
 
 static mut SUP_ID: usize = usize::MAX;
@@ -54,28 +49,13 @@ pub fn sup_slot() -> usize {
     unsafe { core::ptr::addr_of!(SUP_ID).read_volatile() }
 }
 
-/// Kernel-задача: вход fn, опциональный пере-грант.
-pub fn register(id: usize, entry: fn() -> !, grant_fn: Option<fn(usize)>) {
-    assert!(id < MAX_TASKS, "supervisor: bad id");
-    unsafe {
-        TABLE[id] = Supervised {
-            entry: Some(SupEntry::Kernel(entry)),
-            grant_fn,
-            restarts: 0,
-            supervised: true,
-            reported: false,
-        };
-    }
-}
-
 /// Фаза C: user-задача — опись Prog + функция пере-гранта.
 pub fn register_user(id: usize, prog: &'static crate::user::Prog,
                      grants: fn(usize)) {
     assert!(id < MAX_TASKS, "supervisor: bad id");
     unsafe {
         TABLE[id] = Supervised {
-            entry: Some(SupEntry::User(prog, grants)),
-            grant_fn: None,
+            entry: Some((prog, grants)),
             restarts: 0,
             supervised: true,
             reported: false,
@@ -133,7 +113,6 @@ pub fn on_tick(t: u64) {
             crate::println!("[EVT] dropped: supervisor queue full (task {})", i);
         }
     }
-    
 }
 
 /// Шаг 20b + фаза C: svc#7 — перезапуск зарегистрированной задачи.
@@ -148,9 +127,9 @@ pub fn restart(ev: u64) -> u64 {
         crate::println!("[SUP] svc#7: bad task id {}", task);
         return crate::caps::SVC_ERR;
     }
-    let (supervised, entry, grant_fn) = unsafe {
+    let (supervised, entry) = unsafe {
         let s = &TABLE[task];
-        (s.supervised, s.entry, s.grant_fn)
+        (s.supervised, s.entry)
     };
     if !supervised {
         crate::println!("[SUP] svc#7: task {} reason={} — not registered, ignored",
@@ -169,12 +148,7 @@ pub fn restart(ev: u64) -> u64 {
                     task, reason, n, MAX_RESTARTS);
 
     match entry {
-        Some(SupEntry::Kernel(e)) => {
-            crate::sched::respawn_on_slot(task, e);
-            if let Some(g) = grant_fn { g(task); }
-            crate::sched::start(task);
-        }
-        Some(SupEntry::User(prog, grants)) => {
+        Some((prog, grants)) => {
             // Порядок: восстановить образ и таблицы → пере-грант
             // (включая register_owner — владелец линии ДО первого recv)
             // → публикация READY. Как recover_supervisor: respawn фрейма

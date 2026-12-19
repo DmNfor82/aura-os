@@ -9,9 +9,9 @@
 (name[32], kind:u32le, slot:u32le, rights:u32le, a:u32le, b:u32le).
   kind — абстрактные коды формата (маппинг в ядре, src/initrd.rs);
   rights: 1 = EXEC; a/b: SEND — endpoint, MMIO — PA и размер, IRQ — IntID.
-  64, а не 48: PA+размер MMIO не влезают в 48 при имени в 32 байта.
-Шаг 26: vrtc — PL031 RTC (MMIO 0x09010000, IntID 34) + маппинг UART
-(слот 3) для печати события; два владельца линий рядом с virq (33).
+Шаг 26: vrtc — PL031 RTC (MMIO 0x09010000, IntID 34) + маппинг UART.
+Шаг 27: ta (производитель, SEND ep1/ep3) и tb (потребитель,
+RECV + SEND ep3) — в user-space; ядерных задач A/B больше нет.
 Порядок записей манифеста = порядок спавна. Старое ядро новые записи
 игнорирует; новое ядро со старым образом уходит на builtin-каскад.
 """
@@ -24,7 +24,8 @@ ALIGN        = 4
 
 KIND_SEND, KIND_MMIO, KIND_RECV, KIND_SUP, KIND_IRQ = 1, 2, 3, 4, 5
 RIGHT_EXEC = 1
-EP_CONSOLE = 3                # ABI, общий с user-кодом
+EP_B       = 1          # ABI, общий с user-кодом
+EP_CONSOLE = 3          # ABI, общий с user-кодом
 UART_PA, UART_SIZE = 0x09000000, 0x1000
 RTC_PA,  RTC_SIZE  = 0x09010000, 0x1000   # PL031 RTC в QEMU virt, SPI 2 → IntID 34
 
@@ -36,6 +37,8 @@ MANIFEST = [
     ("sup",     0, 1),
     ("virq",    2, 0),
     ("vrtc",    3, 0),        # шаг 26: второй драйвер — на отдельном ядре
+    ("ta",      0, 0),        # шаг 27: производитель — в user-space
+    ("tb",      1, 0),        # шаг 27: потребитель — в user-space
 ]
 
 # Гранты: (имя, kind, slot, rights, a, b). Состав сверять с BUILTIN_GRANTS в ядре.
@@ -55,6 +58,12 @@ GRANTS = [
     ("vrtc",    KIND_MMIO, 1, RIGHT_EXEC, RTC_PA, RTC_SIZE),
     ("vrtc",    KIND_IRQ,  2, RIGHT_EXEC, 34, 0),
     ("vrtc",    KIND_MMIO, 3, RIGHT_EXEC, UART_PA, UART_SIZE),
+    # Шаг 27: ta — SEND на B (ep 1) и на console (ep 3);
+    # tb — RECV-очередь и SEND на console (ep 3).
+    ("ta",      KIND_SEND, 0, RIGHT_EXEC, EP_B,       0),
+    ("ta",      KIND_SEND, 3, RIGHT_EXEC, EP_CONSOLE, 0),
+    ("tb",      KIND_RECV, 1, RIGHT_EXEC, 0,          0),
+    ("tb",      KIND_SEND, 3, RIGHT_EXEC, EP_CONSOLE, 0),
 ]
 
 def build_manifest(present):

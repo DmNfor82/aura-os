@@ -6,10 +6,17 @@
 // RTC в QEMU virt: MMIO 0x09010000, SPI 2 → IntID 34 (проверен в run111).
 // Прерывание — alarm: RTCDR достигает RTCMR → RIS bit0 → GIC → ядро
 // будит владельца линии 34. Цикл: program alarm → recv → на событие
-// печать 'T' в UART → ICR → перезапрограммировать alarm (RTCMR = RTCDR + 5).
+// печать 'T' в UART → перезапрограммировать alarm → ICR.
 // IntID — из капы (svc#8), не константа: та же модель, что virq.
-// UARTIMSC/RTCIMSC: RTCIMSC трогает сам драйвер (линия level от alarm,
-// после чтения ICR уровень снимается — шторм уровня UART тут не повторяется).
+// Шаг 26 (комментарий устарел): «RTCIMSC трогает сам драйвер» — нет:
+// модель зеркальна шагу 22c (UART RX): init-запись IMSC=1 у владельца,
+// дальше единственный писатель IMSC — ядро: маска RTCIMSC до EOI
+// (rtc_mask_alarm в irq.rs), размаска на тике (rtc_rearm_check).
+// Шаг Б: порядок MR → ICR. Пока MR в прошлом, условие match истинно:
+// ICR снимает RIS лишь до границы секунды QEMU, дальше RIS
+// ре-ассертится — при размаске на тике это дубликат alarm (пачки «T»
+// run118/119/121). MR в будущее первым: после ICR уровень в нуле
+// навсегда, до следующего alarm.
 
 use core::arch::asm;
 use core::panic::PanicInfo;
@@ -59,13 +66,14 @@ pub extern "C" fn _start() -> ! {
             // Лампа: печать 'T' в UART
             "mov w5, #0x54",
             "strb w5, [x8]",
-            // ICR: снять уровень alarm
-            "mov w4, #1",
-            "str w4, [x3, #28]",
-            // Перезапрограммировать alarm: RTCMR = RTCDR + 5
+            // Шаг Б: MR — ДО ICR. RTCMR = RTCDR + 5 — сначала в будущее:
+            // после ICR условие match уже ложно, RIS не ре-ассертится
             "ldr w4, [x3]",
             "add w4, w4, #5",
-            "str w4, [x3, #4]",
+            "str w4, [x3, #4]",       // RTCMR = RTCDR + 5
+            // ICR — последним: снять уровень alarm (RIS уже не вернётся)
+            "mov w4, #1",
+            "str w4, [x3, #28]",      // RTCICR = bit0
             "b 1b",
             options(noreturn)
         );

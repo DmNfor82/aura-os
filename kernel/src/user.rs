@@ -1,7 +1,8 @@
 /* ============================================================
 src/user.rs — user-space процессы: U (EL0), console (EL0),
 супервизор (EL0), контрольная задача M, драйвер virq (шаг 22),
-драйвер vrtc — PL031 RTC (шаг 26).
+драйвер vrtc — PL031 RTC (шаг 26),
+производитель ta и потребитель tb (шаг 27).
 Шаг 21: блобы заменены на ELF-образы из user-elf/.
 Шаг 23a: единый запуск через опись Prog + spawn_prog().
 Копирование PT_LOAD — через elf::copy_load_segment.
@@ -36,6 +37,14 @@ pub const VRTC_CODE_VA: usize      = USER_BASE + 0xC0000;
 pub const VRTC_STACK_VA: usize     = USER_BASE + 0xD0000;
 pub const VRTC_STACK_TOP_VA: usize = VRTC_STACK_VA + 0x1000;
 
+// Шаг 27: A и B переехали в user-space.
+pub const TA_CODE_VA: usize      = USER_BASE + 0xE0000;
+pub const TA_STACK_VA: usize     = USER_BASE + 0xF0000;
+pub const TA_STACK_TOP_VA: usize = TA_STACK_VA + 0x1000;
+pub const TB_CODE_VA: usize      = USER_BASE + 0x100000;
+pub const TB_STACK_VA: usize     = USER_BASE + 0x110000;
+pub const TB_STACK_TOP_VA: usize = TB_STACK_VA + 0x1000;
+
 // Встроенные образы — fallback, если initrd не пришёл.
 static BUILTIN_U:       &[u8] = include_bytes!("../../user-programs/user-elf/u");
 static BUILTIN_CONSOLE: &[u8] = include_bytes!("../../user-programs/user-elf/console");
@@ -43,6 +52,8 @@ static BUILTIN_SUP:     &[u8] = include_bytes!("../../user-programs/user-elf/sup
 static BUILTIN_M:       &[u8] = include_bytes!("../../user-programs/user-elf/m");
 static BUILTIN_VIRQ:    &[u8] = include_bytes!("../../user-programs/user-elf/virq");
 static BUILTIN_VRTC:    &[u8] = include_bytes!("../../user-programs/user-elf/vrtc");
+static BUILTIN_TA:      &[u8] = include_bytes!("../../user-programs/user-elf/ta");
+static BUILTIN_TB:      &[u8] = include_bytes!("../../user-programs/user-elf/tb");
 
 // Регрессия: ожидаемые размеры PT_LOAD (программа + brk линкера).
 const EXPECTED_U_TEXT: usize       = 104;   // 25 × 4 + brk
@@ -51,6 +62,8 @@ const EXPECTED_SUP_TEXT: usize     = 28;    // 6 × 4 + brk
 const EXPECTED_M_TEXT: usize       = 24;    // 5 × 4 + brk
 const EXPECTED_VIRQ_TEXT: usize   = 120;   // 30 × 4 (остаток 22: яд-блок +4 инстр. после 22c-пролога; 29 × 4 + brk)
 const EXPECTED_VRTC_TEXT: usize   = 144;   // шаг 26: 35 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
+const EXPECTED_TA_TEXT: usize      = 68;    // шаг 27: 16 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
+const EXPECTED_TB_TEXT: usize      = 48;    // шаг 27: 11 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
 
 // Канареечные слова: ловят устаревший/испорченный бинарь.
 // sup word 2 — исправленный cbnz «сам на себя» (b5000002);
@@ -62,6 +75,8 @@ const CANARY_CONSOLE:  (usize, u32) = (19, 0x17FFFFF2);
 const CANARY_M:        (usize, u32) = (3,  0x39000060);
 const CANARY_VIRQ:     (usize, u32) = (28, 0x17FFFFEF);   // b 1b — офсет пересчитан по факту (−17 слов: путь через вставку)
 const CANARY_VRTC:     (usize, u32) = (34, 0x17FFFFF6);   // шаг 26: b 1b — слово 34 → слово 24 (−10 слов), сверить по objdump!
+const CANARY_TA: (usize, u32) = (15, 0x17FFFFF3);   // b → слово 2 (после инициализации x19/x20); сверено по objdump
+const CANARY_TB: (usize, u32) = (10, 0x17FFFFF7);   // b → слово 1 (после инициализации x20); сверено по objdump
 
 /* Шаг 23a: опись программы — всё, что нужно для запуска из initrd
 (fallback — builtin). Добавление новой программы в систему =
@@ -94,7 +109,15 @@ pub static PROG_VIRQ: Prog = Prog { name: b"virq", label: "virq",
 pub static PROG_VRTC: Prog = Prog { name: b"vrtc", label: "vrtc",
     builtin: BUILTIN_VRTC,    code_va: VRTC_CODE_VA,      stack_va: VRTC_STACK_VA,
     expected: EXPECTED_VRTC_TEXT,    canary: CANARY_VRTC };
-pub static PROG_LIST: [&Prog; 6] = [&PROG_U, &PROG_CONSOLE, &PROG_M, &PROG_SUP, &PROG_VIRQ, &PROG_VRTC];
+// Шаг 27: производитель и потребитель — в user-space.
+pub static PROG_TA: Prog = Prog { name: b"ta", label: "ta",
+    builtin: BUILTIN_TA,      code_va: TA_CODE_VA,        stack_va: TA_STACK_VA,
+    expected: EXPECTED_TA_TEXT,      canary: CANARY_TA };
+pub static PROG_TB: Prog = Prog { name: b"tb", label: "tb",
+    builtin: BUILTIN_TB,      code_va: TB_CODE_VA,        stack_va: TB_STACK_VA,
+    expected: EXPECTED_TB_TEXT,      canary: CANARY_TB };
+pub static PROG_LIST: [&Prog; 8] = [&PROG_U, &PROG_CONSOLE, &PROG_M, &PROG_SUP,
+    &PROG_VIRQ, &PROG_VRTC, &PROG_TA, &PROG_TB];
 
 
 static mut BLOB_FRAMES: [(usize, usize); 8] = [(0, 0); 8]; // (code_pa, stack_pa); задач до 7 — индексы 2..7
@@ -230,6 +253,30 @@ pub fn grants_vrtc(task: usize) {
         .unwrap_or(&crate::initrd::BUILTIN_GRANTS);
     for g in grants {
         if crate::initrd::grant_name(g) == b"vrtc".as_slice() {
+            crate::initrd::grant_apply(g, task);
+        }
+    }
+}
+
+/// Шаг 27: пере-грант ta после рестарта — зеркало grants_virq.
+pub fn grants_ta(task: usize) {
+    let grants = crate::initrd::get()
+        .and_then(|img| crate::initrd::grants(&img))
+        .unwrap_or(&crate::initrd::BUILTIN_GRANTS);
+    for g in grants {
+        if crate::initrd::grant_name(g) == b"ta".as_slice() {
+            crate::initrd::grant_apply(g, task);
+        }
+    }
+}
+
+/// Шаг 27: пере-грант tb после рестарта — зеркало grants_virq.
+pub fn grants_tb(task: usize) {
+    let grants = crate::initrd::get()
+        .and_then(|img| crate::initrd::grants(&img))
+        .unwrap_or(&crate::initrd::BUILTIN_GRANTS);
+    for g in grants {
+        if crate::initrd::grant_name(g) == b"tb".as_slice() {
             crate::initrd::grant_apply(g, task);
         }
     }

@@ -217,22 +217,6 @@ unsafe fn make_frame(top: u64, entry: usize) -> usize {
 
 // ─── Создание / публикация задач ──────────────────────────────
 
-/// Создать задачу в скрытом состоянии (баг №20):
-/// READY станет только по `start` — после раздачи capability.
-pub fn spawn_on(entry: fn() -> !, cpu: u8) -> usize {
-    
-    let daif = sched_lock();
-    let id = ld_count();
-    assert!(id < MAX_TASKS, "too many tasks");
-    st_count(id + 1);
-    st_affinity(id, cpu);
-    st_frame(id, unsafe { make_frame(stack_top(id), entry as usize) });
-    st_state(id, 0);
-    sched_unlock(daif);
-    id
-
-}
-
 /// Публикация задачи (READY) — строго после грантов.
 pub fn start(id: usize) {
     let daif = sched_lock();
@@ -240,10 +224,6 @@ pub fn start(id: usize) {
     trace!("[START] id={} state[{}]={}", id, id, ld_state(id));
     sched_unlock(daif);
     wake_notify();
-}
-
-pub fn spawn(entry: fn() -> !) -> usize {
-    spawn_on(entry, 0)
 }
 
 /// User-space задача на конкретном ядре. Используется для консоли,
@@ -264,19 +244,6 @@ pub fn spawn_user_on(cpu: u8, entry_va: usize, user_stack_top: u64) -> usize {
         sched_unlock(daif);
         id
     }
-}
-
-/// Шаг 15: пересоздать задачу в существующем слоте.
-/// Слот сохраняется — endpoint в IPC-таблице остаётся валидным
-/// для A: она продолжает слать в Q[id], новый B читает оттуда же.
-/// GRANT'ы supervisor должен выдать заново перед `start`.
-pub fn respawn_on_slot(id: usize, entry: fn() -> !) {
-    assert!(id < MAX_TASKS, "respawn: bad slot");
-    let daif = sched_lock();
-    st_frame(id, unsafe{make_frame(stack_top(id), entry as usize)});
-    st_state(id, 0);
-    st_wake(id, 0);
-    sched_unlock(daif);
 }
 
 /// Шаг 20b: пересоздать user-задачу в существующем слоте (блоб жив,

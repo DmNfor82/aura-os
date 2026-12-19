@@ -61,6 +61,20 @@ pub fn release_owner(task: usize) {
                 }
                 RX_MASKED.store(false, Ordering::Relaxed);
             }
+            if id == RTC_IRQ as usize {
+                // К7 (шаг 28): владелец умер — вернуть alarm в исходное
+                // состояние: IMSC=1 (как при старте), флаги сброшены.
+                // Если RIS ещё стоит (MR<=DR), придёт ОДИН IRQ в путь
+                // «нет владельца» — тот замаскирует и погасит ICR (шаг 26).
+                // Если RIS чист — линия просто вооружена для следующего
+                // владельца: vrtc при рестарте ставит MR в будущее и
+                // включает IMSC сам.
+                unsafe {
+                    write32(RTC_MMIO + 0x010, read32(RTC_MMIO + 0x010) | 1);
+                }
+                RTC_MASKED.store(false, Ordering::Relaxed);
+                RTC_NOTIFIED.store(false, Ordering::Relaxed);
+            }
         }
     }
 }
@@ -242,8 +256,7 @@ pub fn rtc_mask_alarm() {
         let b = RTC_MMIO;
         write32(b + 0x010, read32(b + 0x010) & !1); // RTCIMSC: снять бит alarm
     }
-    RTC_MASKED.store(true, Ordering::Relaxed);
-    RTC_NOTIFIED.store(false, Ordering::Relaxed);
+    RTC_MASKED.store(true, Ordering::Relaxed);    
 }
 
 
@@ -261,8 +274,11 @@ pub fn rtc_rearm_check(owner: usize) {
             RTC_MASKED.store(false, Ordering::Relaxed);
             RTC_NOTIFIED.store(false, Ordering::Relaxed);
         } else if !RTC_NOTIFIED.swap(true, Ordering::AcqRel) {
-            // первая доставка за этот alarm — или подтверждение повтора
-            let _ = crate::ipc::kernel_notify(owner, RTC_IRQ as u64);
+            let ok = crate::ipc::kernel_notify(owner, RTC_IRQ as u64);
+            if !ok {
+                // очередь была полна: снять флаг — повтор на следующем тике
+                RTC_NOTIFIED.store(false, Ordering::Relaxed);
+            }
         }
     }
 }
@@ -309,14 +325,24 @@ pub extern "C" fn irq_dispatch(frame: usize) -> usize {
                 if id == RTC_IRQ {
                     // Шаг 26: маска alarm до EOI — уровень снимает владелец
                     rtc_mask_alarm();
-                }
-                let delivered = crate::ipc::kernel_notify(t, id as u64);
-                if id == RTC_IRQ {
-                    RTC_NOTIFIED.store(delivered, Ordering::Relaxed);
-                }
-                if !delivered {
-                    println!("[IRQ] очередь владельца полна, событие дропнуто ID={}", id);
-                    if id == UART_IRQ { drain_uart_fifo(); }
+                    // Шаг Б: одна доставка на один alarm — структурно. Первая
+                    // доставка (dispatch или тик) поднимает RTC_NOTIFIED; до
+                    // размаски на тике повторы того же alarm подавляются молча —
+                    // владелец уже уведомлён. Неудачная доставка (очередь полна)
+                    // снимает флаг: повтор на следующем IRQ или тике.
+                    if !RTC_NOTIFIED.swap(true, Ordering::AcqRel) {
+                        let ok = crate::ipc::kernel_notify(t, id as u64);
+                        RTC_NOTIFIED.store(ok, Ordering::Relaxed);
+                        if !ok {
+                            println!("[IRQ] очередь владельца полна, событие дропнуто ID={}", id);
+                        }
+                    }
+                } else {
+                    let delivered = crate::ipc::kernel_notify(t, id as u64);
+                    if !delivered {
+                        println!("[IRQ] очередь владельца полна, событие дропнуто ID={}", id);
+                        if id == UART_IRQ { drain_uart_fifo(); }
+                    }
                 }
             }
             None => {

@@ -30,3 +30,11 @@ path = "src/virq.rs"
 [[bin]]
 name = "vrtc"
 path = "src/vrtc.rs"
+
+[[bin]]
+name = "ta"
+path = "src/ta.rs"
+
+[[bin]]
+name = "tb"
+path = "src/tb.rs"
