@@ -20,6 +20,9 @@ const SPI_FIRST: u32 = 32;   // первый SPI в QEMU virt; < 32 — не в�
 /// порождает RX-прерывание.
 pub const UART_IRQ: u32 = 33;
 
+/// PL031 RTC в QEMU virt: SPI 2 → IntID 34. Alarm-прерывание (уровень).
+pub const RTC_IRQ: u32 = 34;
+
 /// Первичная регистрация владельца IntID. false — IntID не выдаётся
 /// (< 32) или уже занят другой задачей.
 pub fn register_owner(intid: u32, task: usize) -> bool {
@@ -43,12 +46,22 @@ pub fn register_owner(intid: u32, task: usize) -> bool {
 }
 
 /// Шаг 22: снять владение задачей всеми прерываниями. Вызов из пути
-/// смерти задачи. До рестарта события IntID видны как unknown —
-/// контролируемая смерть, дымовой тест шага 22.
+/// смерти задачи. compare_exchange: стирается ТОЛЬКО слот умершей
+/// задачи — чужие владельцы не трогаются.
 pub fn release_owner(task: usize) {
     for id in SPI_FIRST as usize..IRQ_OWNERS.len() {
-        let _ = IRQ_OWNERS[id].compare_exchange(
-            task, usize::MAX, Ordering::AcqRel, Ordering::Acquire);
+        if IRQ_OWNERS[id].compare_exchange(
+            task, usize::MAX, Ordering::AcqRel, Ordering::Acquire).is_ok()
+        {
+            if id == UART_IRQ as usize {
+                // владелец умер, а RXIM мог остаться замаскированным
+                unsafe {
+                    let b = crate::config::UART_BASE as usize;
+                    write32(b + 0x038, read32(b + 0x038) | 0x10);
+                }
+                RX_MASKED.store(false, Ordering::Relaxed);
+            }
+        }
     }
 }
 
@@ -101,8 +114,29 @@ pub fn uart_gic_fix() {
         // ISENABLER: слово на 32 IntID → 0x100 + (33/32)*4 = 0x104
         write32(GICD_BASE + 0x100 + (irq / 32) * 4, 1 << (irq % 32));
         // ITARGETSR: БАЙТ на IntID → IntID 33 = 0x800 + 33 = 0x821
-        for i in 0..4 { write8(GICD_BASE + 0x800 + irq + i, 0xFF); }
+        write8(GICD_BASE + 0x800 + irq, 0xFF);
         // ICFGR: 2 бита на IntID, слово = 16 IntID → 0xC00 + (33/16)*4 = 0xC20
+        let icr = read32(GICD_BASE + 0xC00 + (irq / 16) * 4);
+        write32(GICD_BASE + 0xC00 + (irq / 16) * 4,
+                icr & !(0b11 << ((irq % 16) * 2)));
+    }
+}
+
+/// Шаг 26: доводка SPI 34 (RTC alarm) — зеркало uart_gic_fix:
+/// включение линии, маршрутизация на все ядра байтовыми записями,
+/// конфигурация уровня (alarm PL031 — level, как UART RX).
+pub fn vrtc_gic_fix() {
+    unsafe {
+        let irq = RTC_IRQ as usize;
+        // ISENABLER: 34/32 = 1 → 0x100 + 4 = 0x104, бит 2
+        write32(GICD_BASE + 0x100 + (irq / 32) * 4, 1 << (irq % 32));
+        // ITARGETSR: байт на IntID → 0x800 + 34 = 0x822.
+        // Шаг Б: ТОЛЬКО cpu0 — мульти-таргет 0xFF дал broadcast-доставку
+        // alarm на все 8 ядер (run120: 8×T, run121: кластеры 2..5) —
+        // лишние ACK'и = лишние kernel_notify. Уровень снимает владелец,
+        // дополнительной маршрутизации не нужно.
+        write8(GICD_BASE + 0x800 + irq, 0x01);
+        // ICFGR: 2 бита на IntID → 0xC00 + (34/16)*4 = 0xC08, биты (34%16)*2 = 4
         let icr = read32(GICD_BASE + 0xC00 + (irq / 16) * 4);
         write32(GICD_BASE + 0xC00 + (irq / 16) * 4,
                 icr & !(0b11 << ((irq % 16) * 2)));
@@ -122,10 +156,7 @@ pub fn init() {
         write32(GICD_BASE + 0x000, 1);   // GICD_CTLR
         // разрешить IntID таймера (PPI, банковский регистр CPU0)
         write32(GICD_BASE + 0x100, bit); // GICD_ISENABLER0
-        // разрешить UART RX (SPI 33) — общий регистр (SPI не банковский)
-        write32(GICD_BASE + 0x100 + (UART_IRQ as usize / 32) * 4,
-                1 << (UART_IRQ % 32));
-
+        
         // интерфейс CPU: включить и пропустить все приоритеты
         write32(GICC_BASE + 0x000, 1);   // GICC_CTLR
         write32(GICC_BASE + 0x004, 0xFF);// GICC_PMR
@@ -194,6 +225,48 @@ pub fn uart_rearm_check(owner: usize) {
     }
 }
 
+const RTC_MMIO: usize = 0x0901_0000;
+
+/// RTC alarm замаскирован ядром: уровень снимает владелец (ICR).
+static RTC_MASKED: AtomicBool = AtomicBool::new(false);
+
+/// Шаг Б: коалесценция notify. true — уведомление владельца уже
+/// доставлено (успешный kernel_notify); повторные тики не дублируют.
+/// false — доставка не удалась (очередь была полна): тик повторяет.
+static RTC_NOTIFIED: AtomicBool = AtomicBool::new(false);
+
+/// Шаг 26: маска RTC alarm до EOI. Без маски level-линия пере-pend'ится
+/// сразу после EOI — шторм, глодающий CPU владельца.
+pub fn rtc_mask_alarm() {
+    unsafe {
+        let b = RTC_MMIO;
+        write32(b + 0x010, read32(b + 0x010) & !1); // RTCIMSC: снять бит alarm
+    }
+    RTC_MASKED.store(true, Ordering::Relaxed);
+    RTC_NOTIFIED.store(false, Ordering::Relaxed);
+}
+
+
+/// Тик cpu0: alarm был замаскирован ядром. Смотрим RTCRIS (сырой статус,
+/// НЕ MIS: IMSC сейчас нулевой — MIS читался бы как 0 всегда).
+/// Уровень снят владельцем → размаска и сброс флага коалесценции.
+/// Уровень ещё стоит → будим владельца ОДИН раз на alarm (шаг Б):
+/// повторная доставка — только если первая не дошла (очередь была полна).
+pub fn rtc_rearm_check(owner: usize) {
+    if !RTC_MASKED.load(Ordering::Relaxed) { return; }
+    unsafe {
+        let b = RTC_MMIO;
+        if read32(b + 0x014) & 1 == 0 { // RTCRIS: уровень снят
+            write32(b + 0x010, read32(b + 0x010) | 1); // размаска
+            RTC_MASKED.store(false, Ordering::Relaxed);
+            RTC_NOTIFIED.store(false, Ordering::Relaxed);
+        } else if !RTC_NOTIFIED.swap(true, Ordering::AcqRel) {
+            // первая доставка за этот alarm — или подтверждение повтора
+            let _ = crate::ipc::kernel_notify(owner, RTC_IRQ as u64);
+        }
+    }
+}
+
 pub fn enable_irqs() {
     unsafe { asm!("msr daifclr, #2"); } // разомаскировать бит I
 }
@@ -223,16 +296,25 @@ pub extern "C" fn irq_dispatch(frame: usize) -> usize {
         // FIFO не пуст → будим владельца дренировать; пуст → размаскируем.
         if crate::config::current_cpu_id() == 0 {
             if let Some(t) = owner_of(UART_IRQ) { uart_rearm_check(t); }
+            if let Some(t) = owner_of(RTC_IRQ) { rtc_rearm_check(t); }
         }
     } else if id >= SPI_FIRST {
         match owner_of(id) {
             Some(t) => {
                 if id == UART_IRQ {
-                    // Шаг 22c: маска RXIM до EOI — единственный писатель
+                    //  22c: маска RXIM до EOI — единственный писатель
                     // IMSC ядро. Размаску делает тик через uart_rearm_check.
                     uart_mask_rx();
                 }
-                if !crate::ipc::kernel_notify(t, id as u64) {
+                if id == RTC_IRQ {
+                    // Шаг 26: маска alarm до EOI — уровень снимает владелец
+                    rtc_mask_alarm();
+                }
+                let delivered = crate::ipc::kernel_notify(t, id as u64);
+                if id == RTC_IRQ {
+                    RTC_NOTIFIED.store(delivered, Ordering::Relaxed);
+                }
+                if !delivered {
                     println!("[IRQ] очередь владельца полна, событие дропнуто ID={}", id);
                     if id == UART_IRQ { drain_uart_fifo(); }
                 }
@@ -243,6 +325,16 @@ pub extern "C" fn irq_dispatch(frame: usize) -> usize {
                     // level-IRQ: FIFO не пуст → без маски лог затопит
                     uart_mask_rx();
                     drain_uart_fifo();
+                }
+                if id == RTC_IRQ {
+                    // владельца нет: маскируем (долговечно) и гасим RIS.
+                    // Один ICR не решает: MR<=DR переустанавливает RIS сразу
+                    // после EOI — каждый IRQ снова попал бы в лог.
+                    unsafe {
+                        write32(RTC_MMIO + 0x010,
+                                read32(RTC_MMIO + 0x010) & !1); // RTCIMSC = 0
+                        write32(RTC_MMIO + 0x01C, 1);           // RTCICR: сброс RIS
+                    }
                 }
             }
         }

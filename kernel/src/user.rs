@@ -1,6 +1,7 @@
 /* ============================================================
 src/user.rs — user-space процессы: U (EL0), console (EL0),
-супервизор (EL0), контрольная задача M, драйвер virq (шаг 22).
+супервизор (EL0), контрольная задача M, драйвер virq (шаг 22),
+драйвер vrtc — PL031 RTC (шаг 26).
 Шаг 21: блобы заменены на ELF-образы из user-elf/.
 Шаг 23a: единый запуск через опись Prog + spawn_prog().
 Копирование PT_LOAD — через elf::copy_load_segment.
@@ -30,12 +31,18 @@ pub const VIRQ_CODE_VA: usize      = USER_BASE + 0xA0000;
 pub const VIRQ_STACK_VA: usize     = USER_BASE + 0xB0000;
 pub const VIRQ_STACK_TOP_VA: usize = VIRQ_STACK_VA + 0x1000;
 
+// Шаг 26: второй драйвер — PL031 RTC (vrtc).
+pub const VRTC_CODE_VA: usize      = USER_BASE + 0xC0000;
+pub const VRTC_STACK_VA: usize     = USER_BASE + 0xD0000;
+pub const VRTC_STACK_TOP_VA: usize = VRTC_STACK_VA + 0x1000;
+
 // Встроенные образы — fallback, если initrd не пришёл.
 static BUILTIN_U:       &[u8] = include_bytes!("../../user-programs/user-elf/u");
 static BUILTIN_CONSOLE: &[u8] = include_bytes!("../../user-programs/user-elf/console");
 static BUILTIN_SUP:     &[u8] = include_bytes!("../../user-programs/user-elf/sup");
 static BUILTIN_M:       &[u8] = include_bytes!("../../user-programs/user-elf/m");
 static BUILTIN_VIRQ:    &[u8] = include_bytes!("../../user-programs/user-elf/virq");
+static BUILTIN_VRTC:    &[u8] = include_bytes!("../../user-programs/user-elf/vrtc");
 
 // Регрессия: ожидаемые размеры PT_LOAD (программа + brk линкера).
 const EXPECTED_U_TEXT: usize       = 104;   // 25 × 4 + brk
@@ -43,6 +50,7 @@ const EXPECTED_CONSOLE_TEXT: usize = 84;    // 20 × 4 + brk
 const EXPECTED_SUP_TEXT: usize     = 28;    // 6 × 4 + brk
 const EXPECTED_M_TEXT: usize       = 24;    // 5 × 4 + brk
 const EXPECTED_VIRQ_TEXT: usize   = 120;   // 30 × 4 (остаток 22: яд-блок +4 инстр. после 22c-пролога; 29 × 4 + brk)
+const EXPECTED_VRTC_TEXT: usize   = 144;   // шаг 26: 35 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
 
 // Канареечные слова: ловят устаревший/испорченный бинарь.
 // sup word 2 — исправленный cbnz «сам на себя» (b5000002);
@@ -53,6 +61,7 @@ const CANARY_U:        (usize, u32) = (24, 0x17FFFFE8);
 const CANARY_CONSOLE:  (usize, u32) = (19, 0x17FFFFF2);
 const CANARY_M:        (usize, u32) = (3,  0x39000060);
 const CANARY_VIRQ:     (usize, u32) = (28, 0x17FFFFEF);   // b 1b — офсет пересчитан по факту (−17 слов: путь через вставку)
+const CANARY_VRTC:     (usize, u32) = (34, 0x17FFFFF6);   // шаг 26: b 1b — слово 34 → слово 24 (−10 слов), сверить по objdump!
 
 /* Шаг 23a: опись программы — всё, что нужно для запуска из initrd
 (fallback — builtin). Добавление новой программы в систему =
@@ -82,10 +91,13 @@ pub static PROG_M:       Prog = Prog { name: b"m",       label: "m",
 pub static PROG_VIRQ: Prog = Prog { name: b"virq", label: "virq",
     builtin: BUILTIN_VIRQ,    code_va: VIRQ_CODE_VA,      stack_va: VIRQ_STACK_VA,
     expected: EXPECTED_VIRQ_TEXT,    canary: CANARY_VIRQ };
-pub static PROG_LIST: [&Prog; 5] = [&PROG_U, &PROG_CONSOLE, &PROG_M, &PROG_SUP, &PROG_VIRQ];
+pub static PROG_VRTC: Prog = Prog { name: b"vrtc", label: "vrtc",
+    builtin: BUILTIN_VRTC,    code_va: VRTC_CODE_VA,      stack_va: VRTC_STACK_VA,
+    expected: EXPECTED_VRTC_TEXT,    canary: CANARY_VRTC };
+pub static PROG_LIST: [&Prog; 6] = [&PROG_U, &PROG_CONSOLE, &PROG_M, &PROG_SUP, &PROG_VIRQ, &PROG_VRTC];
 
 
-static mut BLOB_FRAMES: [(usize, usize); 8] = [(0, 0); 8]; // (code_pa, stack_pa)
+static mut BLOB_FRAMES: [(usize, usize); 8] = [(0, 0); 8]; // (code_pa, stack_pa); задач до 7 — индексы 2..7
 
 /// Выбор источника блоба: initrd, если образ найден, иначе встроенное.
 /// Возвращает срез и метку источника для диагностики.
@@ -204,6 +216,20 @@ pub fn grants_virq(task: usize) {
         .unwrap_or(&crate::initrd::BUILTIN_GRANTS);
     for g in grants {
         if crate::initrd::grant_name(g) == b"virq".as_slice() {
+            crate::initrd::grant_apply(g, task);
+        }
+    }
+}
+
+/// Шаг 26: пере-грант vrtc после рестарта — зеркало grants_virq.
+/// В этом шаге рестарт vrtc не тестируется; функция на месте для
+/// будущей проверки рестарт-пути второго драйвера.
+pub fn grants_vrtc(task: usize) {
+    let grants = crate::initrd::get()
+        .and_then(|img| crate::initrd::grants(&img))
+        .unwrap_or(&crate::initrd::BUILTIN_GRANTS);
+    for g in grants {
+        if crate::initrd::grant_name(g) == b"vrtc".as_slice() {
             crate::initrd::grant_apply(g, task);
         }
     }

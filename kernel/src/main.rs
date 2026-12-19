@@ -193,9 +193,6 @@ pub extern "C" fn kernel_main() {
     trace!("[INIT] SMP boot...");
     crate::smp::boot_secondary();
 
-    // 22-фикс: маршрутизация SPI 33 — после включения интерфейсов всех ядер
-    crate::arch::aarch64::irq::uart_gic_fix();
-
     // 23b: запуск программ — манифест из initrd, fallback — встроенный список.
     // spawn_prog делает всё: кадры → ELF (каскад) → spawn → таблицы → привязка.
     crate::println!("[USER] Запуск программ...");
@@ -215,6 +212,7 @@ pub extern "C" fn kernel_main() {
     let (mut tu, mut tc, mut tm): (Option<usize>, Option<usize>, Option<usize>)
         = (None, None, None);
     let mut tvirq: Option<usize> = None;
+    let mut tvrtc: Option<usize> = None;
     let mut tsup: Option<usize> = None;
 
     // Путь 1: манифест из initrd.
@@ -240,6 +238,7 @@ pub extern "C" fn kernel_main() {
                             b"console" => tc = Some(t),
                             b"m"       => tm = Some(t),
                             b"virq"    => tvirq = Some(t),
+                            b"vrtc"    => tvrtc = Some(t),
                             _ => {}
                         }
                     }
@@ -332,15 +331,24 @@ pub extern "C" fn kernel_main() {
     if let Some(tu) = tu { sched::start(tu); }
     if let Some(tm) = tm { sched::start(tm); }
     sched::start(tsup);
-    
+
     // Шаг 22: virq стартует после грантов — RXIM включается драйвером сам.
     if let Some(tv) = tvirq {
         // Фаза C: регистрация в супервизоре ДО старта — рестарт возможен.
+        // 22-фикс: маршрутизация SPI 33 — только когда драйвер точно есть
+        crate::arch::aarch64::irq::uart_gic_fix();
         crate::supervisor::register_user(tv, &crate::user::PROG_VIRQ,
                                          crate::user::grants_virq);
         sched::start(tv);
     }
-
+    // Шаг 26: vrtc — второй драйвер, старт после грантов, как virq.
+    if let Some(tr) = tvrtc {
+        // 26-фикс: маршрутизация SPI 34 — только когда драйвер точно есть
+        crate::arch::aarch64::irq::vrtc_gic_fix();
+        crate::supervisor::register_user(tr, &crate::user::PROG_VRTC,
+                                         crate::user::grants_vrtc);
+        sched::start(tr);
+    }
 
     crate::println!("[INIT] Initialization complete");
     for i in 0..crate::sched::task_count() {

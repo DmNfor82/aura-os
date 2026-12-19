@@ -261,7 +261,7 @@ pub const fn man_name(s: &[u8]) -> [u8; 32] {
     out
 }
 
-pub static BUILTIN_GRANTS: [GrantEntry; 8] = [
+pub static BUILTIN_GRANTS: [GrantEntry; 12] = [
     // u: slot 0 — SEND на endpoint 3 (console; EP_CONSOLE в main.rs = 3)
     GrantEntry { name: man_name(b"u"), kind: MAN_KIND_SEND, slot: 0,
                  rights: MAN_RIGHT_EXEC, a: 3, b: 0, _pad: [0; 12] },
@@ -281,8 +281,17 @@ pub static BUILTIN_GRANTS: [GrantEntry; 8] = [
         rights: MAN_RIGHT_EXEC, a: 0x0900_0000, b: 0x1000, _pad: [0; 12] },
     GrantEntry { name: man_name(b"virq"), kind: MAN_KIND_IRQ, slot: 2,
         rights: MAN_RIGHT_EXEC, a: 33, b: 0, _pad: [0; 12] },
+    // Шаг 26: драйвер vrtc — recv-очередь, MMIO RTC (PL031), IRQ IntID 34,
+    // плюс маппинг UART (slot 3) для печати события (лампа 'T').
+    GrantEntry { name: man_name(b"vrtc"), kind: MAN_KIND_RECV, slot: 0,
+        rights: MAN_RIGHT_EXEC, a: 0, b: 0, _pad: [0; 12] },
+    GrantEntry { name: man_name(b"vrtc"), kind: MAN_KIND_MMIO, slot: 1,
+        rights: MAN_RIGHT_EXEC, a: 0x0901_0000, b: 0x1000, _pad: [0; 12] },
+    GrantEntry { name: man_name(b"vrtc"), kind: MAN_KIND_IRQ, slot: 2,
+        rights: MAN_RIGHT_EXEC, a: 34, b: 0, _pad: [0; 12] },
+    GrantEntry { name: man_name(b"vrtc"), kind: MAN_KIND_MMIO, slot: 3,
+        rights: MAN_RIGHT_EXEC, a: 0x0900_0000, b: 0x1000, _pad: [0; 12] },
 ];
-
 pub fn grants(img: &Image) -> Option<&'static [GrantEntry]> {
     let (pa, sz) = blob(img, b"grants")?;
     if sz == 0 || sz % 64 != 0 || pa % 4 != 0 {

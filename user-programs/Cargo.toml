@@ -26,3 +26,7 @@ path = "src/m.rs"
 [[bin]]
 name = "virq"
 path = "src/virq.rs"
+
+[[bin]]
+name = "vrtc"
+path = "src/vrtc.rs"
