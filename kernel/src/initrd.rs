@@ -261,7 +261,7 @@ pub const fn man_name(s: &[u8]) -> [u8; 32] {
     out
 }
 
-pub static BUILTIN_GRANTS: [GrantEntry; 12] = [
+pub static BUILTIN_GRANTS: [GrantEntry; 15] = [
     // u: slot 0 — SEND на endpoint 3 (console; EP_CONSOLE в main.rs = 3)
     GrantEntry { name: man_name(b"u"), kind: MAN_KIND_SEND, slot: 0,
                  rights: MAN_RIGHT_EXEC, a: 3, b: 0, _pad: [0; 12] },
@@ -291,6 +291,15 @@ pub static BUILTIN_GRANTS: [GrantEntry; 12] = [
         rights: MAN_RIGHT_EXEC, a: 34, b: 0, _pad: [0; 12] },
     GrantEntry { name: man_name(b"vrtc"), kind: MAN_KIND_MMIO, slot: 3,
         rights: MAN_RIGHT_EXEC, a: 0x0900_0000, b: 0x1000, _pad: [0; 12] },
+    // Шаг 28: ramfs — RECV-очередь и SEND на console (ответы, EP_CONSOLE=3);
+    // console — SEND на ramfs (запросы, EP_RAMFS=4). CAP_PAGE в манифесте нет:
+    // PA общей страницы динамический, грантует код спавна (user.rs).
+    GrantEntry { name: man_name(b"ramfs"), kind: MAN_KIND_RECV, slot: 0,
+        rights: MAN_RIGHT_EXEC, a: 0, b: 0, _pad: [0; 12] },
+    GrantEntry { name: man_name(b"ramfs"), kind: MAN_KIND_SEND, slot: 1,
+        rights: MAN_RIGHT_EXEC, a: 3, b: 0, _pad: [0; 12] },
+    GrantEntry { name: man_name(b"console"), kind: MAN_KIND_SEND, slot: 2,
+        rights: MAN_RIGHT_EXEC, a: 4, b: 0, _pad: [0; 12] },
 ];
 pub fn grants(img: &Image) -> Option<&'static [GrantEntry]> {
     let (pa, sz) = blob(img, b"grants")?;

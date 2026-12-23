@@ -38,3 +38,8 @@ path = "src/ta.rs"
 [[bin]]
 name = "tb"
 path = "src/tb.rs"
+
+
+[[bin]]
+name = "ramfs"
+path = "src/ramfs.rs"

@@ -23,6 +23,8 @@
     endpoint невозможны), reassign — безусловный store (путь рестарта). */
  static REGISTRY: [AtomicUsize; NUM_EP] =
      [const { AtomicUsize::new(EP_INVALID) }; NUM_EP];
+
+pub const EP_RAMFS: usize = 4;   // ramfs v1: endpoint файлового сервиса
  
 /// Первичная регистрация владельца. false — endpoint уже занят другой задачей.
 /// API «первого занятия» в паре к reassign (путь рестарта). Пока владельцев

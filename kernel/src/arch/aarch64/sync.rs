@@ -143,7 +143,12 @@ fn handle_kernel_svc(frame: *mut ExceptionFrame, imm: u64) -> *mut ExceptionFram
     }
 }
    
+
 /// SVC #3 от user-space: send(dst=x0, msg=x1, cap=x2).
+/// Шаг 28: если адресат — ramfs (EP_RAMFS), перед постановкой в очередь
+/// слово-запрос проверяется: opcode в диапазоне 1..=5, токен CAP_PAGE
+/// (биты 47:40) валиден у отправителя, для WRITE — с правом записи.
+/// Отказ: x0 = SVC_ERR, сообщение не уходит — ramfs чужой токен не увидит.
 fn handle_user_send(frame: usize) -> usize {
     let cur = crate::config::current_task_id();
     if cur == crate::config::INVALID_TASK { return frame; }
@@ -154,7 +159,26 @@ fn handle_user_send(frame: usize) -> usize {
     let msg = unsafe { (*f).x1 };
 
     match crate::caps::check_send(cur, tok, dst) {
-        crate::caps::SendCheck::Ok => crate::ipc::send(dst, msg, frame),
+        crate::caps::SendCheck::Ok => {
+            // Шаг 28: gate ramfs — проверка CAP_PAGE до доставки
+            if dst == crate::ep::EP_RAMFS {
+                let op = msg >> 56;                  // 63:56
+                let tok_page = (msg >> 40) & 0xFF;   // 47:40
+                if !(1..=5).contains(&op) {
+                    crate::println!("[U] svc#3 ramfs: bad opcode {}", op);
+                    unsafe { (*f).x0 = crate::caps::SVC_ERR; }
+                    return frame;
+                }
+                let need_write = op == 3;            // WRITE
+                if !crate::caps::check_page(cur, tok_page, need_write) {
+                    crate::println!("[U] svc#3 ramfs denied: task {} tok={}",
+                                    cur, tok_page);
+                    unsafe { (*f).x0 = crate::caps::SVC_ERR; }
+                    return frame;
+                }
+            }
+            crate::ipc::send(dst, msg, frame)
+        }
         crate::caps::SendCheck::BadToken => {
             crate::println!("[U] svc#3 denied: task {} token={}", cur, tok);
             unsafe { (*f).x0 = crate::caps::SVC_ERR; }

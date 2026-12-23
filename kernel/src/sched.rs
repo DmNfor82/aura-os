@@ -19,7 +19,6 @@ macro_rules! trace {
 macro_rules! trace {
     ($($arg:tt)*) => { if false { crate::println!($($arg)*); } }
 }
-pub const MAX_TASKS: usize = 8;
 
 const STACK_SIZE: usize = 16 * 1024;
 const FRAME_SIZE: usize = 288;
@@ -30,6 +29,11 @@ pub const ST_READY:    u8 = 1;
 pub const ST_RUNNING:  u8 = 2;
 pub const ST_SLEEPING: u8 = 3;
 pub const ST_BLOCKED:  u8 = 4;
+
+// Ramfs v1: 9-я задача (u, console, m, sup, virq, vrtc, ta, tb, ramfs);
+// запас до 12 — под будущие сервисы. STACKS: 12×16 КиБ в .bss —
+// при 128 МиБ RAM неощутимо.
+pub const MAX_TASKS: usize = 12;
 
 static SCHED_LOCK: SpinLock = SpinLock::new();
 

@@ -26,19 +26,22 @@ KIND_SEND, KIND_MMIO, KIND_RECV, KIND_SUP, KIND_IRQ = 1, 2, 3, 4, 5
 RIGHT_EXEC = 1
 EP_B       = 1          # ABI, общий с user-кодом
 EP_CONSOLE = 3          # ABI, общий с user-кодом
+EP_RAMFS = 4
+
 UART_PA, UART_SIZE = 0x09000000, 0x1000
 RTC_PA,  RTC_SIZE  = 0x09010000, 0x1000   # PL031 RTC в QEMU virt, SPI 2 → IntID 34
 
 # Порядок = порядок спавна. flags: бит 0 — ROLE_SUP.
 MANIFEST = [
     ("u",       0, 0),
+    ("ramfs",   4, 0),
     ("console", 2, 0),
     ("m",       1, 0),
     ("sup",     0, 1),
     ("virq",    2, 0),
     ("vrtc",    3, 0),        # шаг 26: второй драйвер — на отдельном ядре
     ("ta",      0, 0),        # шаг 27: производитель — в user-space
-    ("tb",      1, 0),        # шаг 27: потребитель — в user-space
+    ("tb",      1, 0),        # шаг 27: потребитель — в user-space    
 ]
 
 # Гранты: (имя, kind, slot, rights, a, b). Состав сверять с BUILTIN_GRANTS в ядре.
@@ -64,6 +67,10 @@ GRANTS = [
     ("ta",      KIND_SEND, 3, RIGHT_EXEC, EP_CONSOLE, 0),
     ("tb",      KIND_RECV, 1, RIGHT_EXEC, 0,          0),
     ("tb",      KIND_SEND, 3, RIGHT_EXEC, EP_CONSOLE, 0),
+    #
+    ("ramfs",   KIND_RECV, 0, RIGHT_EXEC, 0,          0),
+    ("ramfs",   KIND_SEND, 1, RIGHT_EXEC, EP_CONSOLE, 0),
+    ("console", KIND_SEND, 2, RIGHT_EXEC, EP_RAMFS,   0),   # EP_RAMFS = 4
 ]
 
 def build_manifest(present):

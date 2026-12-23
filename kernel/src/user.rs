@@ -45,6 +45,19 @@ pub const TB_CODE_VA: usize      = USER_BASE + 0x100000;
 pub const TB_STACK_VA: usize     = USER_BASE + 0x110000;
 pub const TB_STACK_TOP_VA: usize = TB_STACK_VA + 0x1000;
 
+// Шаг 28: ramfs — первый файловый сервис (user-space).
+pub const RAMFS_CODE_VA: usize      = USER_BASE + 0x120000;
+pub const RAMFS_STACK_VA: usize     = USER_BASE + 0x130000;
+pub const RAMFS_STACK_TOP_VA: usize = RAMFS_STACK_VA + 0x1000;
+// data-фрейм ramfs: таблица файлов + содержимое (ELF его не грузит —
+// .bss у user.ld NOLOAD, ядро нуление не гарантирует; состояние сервиса
+// живёт здесь и инициализируется самим ramfs при старте).
+pub const RAMFS_DATA_VA: usize      = USER_BASE + 0x150000;
+// Разделяемая страница: у клиента — 0x50000, у ramfs — окно 0x160000.
+// v1 — один клиент; массив окон по слотам — v2.
+pub const SHARED_CLIENT_VA: usize   = USER_BASE + 0x50000;
+pub const SHARED_RAMFS_VA: usize    = USER_BASE + 0x160000;
+
 // Встроенные образы — fallback, если initrd не пришёл.
 static BUILTIN_U:       &[u8] = include_bytes!("../../user-programs/user-elf/u");
 static BUILTIN_CONSOLE: &[u8] = include_bytes!("../../user-programs/user-elf/console");
@@ -54,16 +67,18 @@ static BUILTIN_VIRQ:    &[u8] = include_bytes!("../../user-programs/user-elf/vir
 static BUILTIN_VRTC:    &[u8] = include_bytes!("../../user-programs/user-elf/vrtc");
 static BUILTIN_TA:      &[u8] = include_bytes!("../../user-programs/user-elf/ta");
 static BUILTIN_TB:      &[u8] = include_bytes!("../../user-programs/user-elf/tb");
+static BUILTIN_RAMFS: &[u8] = include_bytes!("../../user-programs/user-elf/ramfs");
 
 // Регрессия: ожидаемые размеры PT_LOAD (программа + brk линкера).
 const EXPECTED_U_TEXT: usize       = 104;   // 25 × 4 + brk
-const EXPECTED_CONSOLE_TEXT: usize = 84;    // 20 × 4 + brk
+const EXPECTED_CONSOLE_TEXT: usize = 460;   // шаг 29: 114 × 4 + brk — сверить по objdump
 const EXPECTED_SUP_TEXT: usize     = 28;    // 6 × 4 + brk
 const EXPECTED_M_TEXT: usize       = 24;    // 5 × 4 + brk
-const EXPECTED_VIRQ_TEXT: usize   = 120;   // 30 × 4 (остаток 22: яд-блок +4 инстр. после 22c-пролога; 29 × 4 + brk)
-const EXPECTED_VRTC_TEXT: usize   = 144;   // шаг 26: 35 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
+const EXPECTED_VIRQ_TEXT: usize   = 120;    // 30 × 4 (остаток 22: яд-блок +4 инстр. после 22c-пролога; 29 × 4 + brk)
+const EXPECTED_VRTC_TEXT: usize   = 144;    // шаг 26: 35 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
 const EXPECTED_TA_TEXT: usize      = 68;    // шаг 27: 16 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
 const EXPECTED_TB_TEXT: usize      = 48;    // шаг 27: 11 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
+const EXPECTED_RAMFS_TEXT: usize   = 436;   //шаг 28: 108 × 4 + brk — сверено по objdump
 
 // Канареечные слова: ловят устаревший/испорченный бинарь.
 // sup word 2 — исправленный cbnz «сам на себя» (b5000002);
@@ -71,12 +86,13 @@ const EXPECTED_TB_TEXT: usize      = 48;    // шаг 27: 11 × 4 + brk — СВ
 // m word 3 — strb → Data Abort.
 const CANARY_SUP:      (usize, u32) = (2,  0xB5000002);
 const CANARY_U:        (usize, u32) = (24, 0x17FFFFE8);
-const CANARY_CONSOLE:  (usize, u32) = (19, 0x17FFFFF2);
+const CANARY_CONSOLE: (usize, u32) = (100, 0x17FFFFFD); // b 42b: слово 100 → слово 97
 const CANARY_M:        (usize, u32) = (3,  0x39000060);
-const CANARY_VIRQ:     (usize, u32) = (28, 0x17FFFFEF);   // b 1b — офсет пересчитан по факту (−17 слов: путь через вставку)
-const CANARY_VRTC:     (usize, u32) = (34, 0x17FFFFF6);   // шаг 26: b 1b — слово 34 → слово 24 (−10 слов), сверить по objdump!
-const CANARY_TA: (usize, u32) = (15, 0x17FFFFF3);   // b → слово 2 (после инициализации x19/x20); сверено по objdump
-const CANARY_TB: (usize, u32) = (10, 0x17FFFFF7);   // b → слово 1 (после инициализации x20); сверено по objdump
+const CANARY_VIRQ:     (usize, u32) = (28, 0x17FFFFEF);     // b 1b — офсет пересчитан по факту (−17 слов: путь через вставку)
+const CANARY_VRTC:     (usize, u32) = (34, 0x17FFFFF6);     // шаг 26: b 1b — слово 34 → слово 24 (−10 слов), сверить по objdump!
+const CANARY_TA: (usize, u32) = (15, 0x17FFFFF3);           // b → слово 2 (после инициализации x19/x20); сверено по objdump
+const CANARY_TB: (usize, u32) = (10, 0x17FFFFF7);           // b → слово 1 (после инициализации x20); сверено по objdump
+const CANARY_RAMFS: (usize, u32) = (107, 0x17FFFF9C);       // b 10b (главный цикл): слово 107 → слово 7; сверено по objdump
 
 /* Шаг 23a: опись программы — всё, что нужно для запуска из initrd
 (fallback — builtin). Добавление новой программы в систему =
@@ -89,38 +105,49 @@ pub struct Prog {
     pub stack_va: usize,
     expected: usize,              // регрессия PT_LOAD
     canary:   (usize, u32),
+    pub shared_client: bool,  // шаг 28: ядро выдаёт CAP_PAGE (слот 3) и мапит общую страницу
+    pub is_ramfs: bool,       // шаг 28: data-фрейм + приёмник общих страниц клиентов
 }
 
 pub static PROG_U:       Prog = Prog { name: b"u",       label: "u",
     builtin: BUILTIN_U,       code_va: USER_CODE_VA,      stack_va: USER_STACK_VA,
-    expected: EXPECTED_U_TEXT,       canary: CANARY_U };
+    expected: EXPECTED_U_TEXT,       canary: CANARY_U, shared_client: false, is_ramfs: false };
 pub static PROG_CONSOLE: Prog = Prog { name: b"console", label: "console",
     builtin: BUILTIN_CONSOLE, code_va: CONSOLE_CODE_VA,   stack_va: CONSOLE_STACK_VA,
-    expected: EXPECTED_CONSOLE_TEXT, canary: CANARY_CONSOLE };
+    expected: EXPECTED_CONSOLE_TEXT, canary: CANARY_CONSOLE, shared_client: true, is_ramfs: false };
 pub static PROG_SUP:     Prog = Prog { name: b"sup",     label: "sup",
     builtin: BUILTIN_SUP,     code_va: SUP_CODE_VA,       stack_va: SUP_STACK_VA,
-    expected: EXPECTED_SUP_TEXT,     canary: CANARY_SUP };
+    expected: EXPECTED_SUP_TEXT,     canary: CANARY_SUP, shared_client: false, is_ramfs: false };
 pub static PROG_M:       Prog = Prog { name: b"m",       label: "m",
     builtin: BUILTIN_M,       code_va: M_CODE_VA,         stack_va: M_STACK_VA,
-    expected: EXPECTED_M_TEXT,       canary: CANARY_M };
+    expected: EXPECTED_M_TEXT,       canary: CANARY_M, shared_client: false, is_ramfs: false };
 pub static PROG_VIRQ: Prog = Prog { name: b"virq", label: "virq",
     builtin: BUILTIN_VIRQ,    code_va: VIRQ_CODE_VA,      stack_va: VIRQ_STACK_VA,
-    expected: EXPECTED_VIRQ_TEXT,    canary: CANARY_VIRQ };
+    expected: EXPECTED_VIRQ_TEXT,    canary: CANARY_VIRQ, shared_client: false, is_ramfs: false };
 pub static PROG_VRTC: Prog = Prog { name: b"vrtc", label: "vrtc",
     builtin: BUILTIN_VRTC,    code_va: VRTC_CODE_VA,      stack_va: VRTC_STACK_VA,
-    expected: EXPECTED_VRTC_TEXT,    canary: CANARY_VRTC };
+    expected: EXPECTED_VRTC_TEXT,    canary: CANARY_VRTC, shared_client: false, is_ramfs: false };
 // Шаг 27: производитель и потребитель — в user-space.
 pub static PROG_TA: Prog = Prog { name: b"ta", label: "ta",
     builtin: BUILTIN_TA,      code_va: TA_CODE_VA,        stack_va: TA_STACK_VA,
-    expected: EXPECTED_TA_TEXT,      canary: CANARY_TA };
+    expected: EXPECTED_TA_TEXT,      canary: CANARY_TA, shared_client: false, is_ramfs: false };
 pub static PROG_TB: Prog = Prog { name: b"tb", label: "tb",
     builtin: BUILTIN_TB,      code_va: TB_CODE_VA,        stack_va: TB_STACK_VA,
-    expected: EXPECTED_TB_TEXT,      canary: CANARY_TB };
-pub static PROG_LIST: [&Prog; 8] = [&PROG_U, &PROG_CONSOLE, &PROG_M, &PROG_SUP,
-    &PROG_VIRQ, &PROG_VRTC, &PROG_TA, &PROG_TB];
+    expected: EXPECTED_TB_TEXT,      canary: CANARY_TB, shared_client: false, is_ramfs: false };
+pub static PROG_LIST: [&Prog; 9] = [&PROG_U, &PROG_CONSOLE, &PROG_M, &PROG_SUP,
+    &PROG_VIRQ, &PROG_VRTC, &PROG_TA, &PROG_TB, &PROG_RAMFS];    
+pub static PROG_RAMFS: Prog = Prog { name: b"ramfs", label: "ramfs",
+    builtin: BUILTIN_RAMFS,   code_va: RAMFS_CODE_VA,       stack_va: RAMFS_STACK_VA,
+    expected: EXPECTED_RAMFS_TEXT,   canary: CANARY_RAMFS,
+    shared_client: false, is_ramfs: true };
 
 
-static mut BLOB_FRAMES: [(usize, usize); 8] = [(0, 0); 8]; // (code_pa, stack_pa); задач до 7 — индексы 2..7
+static mut BLOB_FRAMES: [(usize, usize, usize); 12] = [(0, 0, 0); 12]; // (code, stack, data)
+
+/// Шаг 28: id ramfs-задачи (usize::MAX — сервис не спавнен).
+/// Запись — только из spawn_prog (is_ramfs), чтение — клиенты при выдаче
+/// общей страницы. Доступ через addr_of_mut/addr_of — без &mut на static.
+pub static mut RAMFS_TASK: usize = usize::MAX;
 
 /// Выбор источника блоба: initrd, если образ найден, иначе встроенное.
 /// Возвращает срез и метку источника для диагностики.
@@ -134,14 +161,14 @@ fn pick(name: &[u8], builtin: &'static [u8]) -> (&'static [u8], &'static str) {
     }
 }
   
-pub fn register_task_frames(task: usize, code: usize, stack: usize) {
-    unsafe { BLOB_FRAMES[task] = (code, stack); }
+pub fn register_task_frames(task: usize, code: usize, stack: usize, data: usize) {
+    unsafe { BLOB_FRAMES[task] = (code, stack, data); }
 }
 
-fn take_frames(task: usize) -> (usize, usize) {
+fn take_frames(task: usize) -> (usize, usize, usize) {
     unsafe {
         let v = BLOB_FRAMES[task];
-        BLOB_FRAMES[task] = (0, 0);
+        BLOB_FRAMES[task] = (0, 0, 0);
         v
     }
 }
@@ -175,14 +202,44 @@ pub fn spawn_prog(p: &Prog, cpu: usize) -> usize {
     load_elf(bytes, p.label, code, p.expected, p.canary);
 
     let task = crate::sched::spawn_user_on(cpu as u8, p.code_va, (p.stack_va + 0x1000) as u64);
-    
     let pt = crate::arch::aarch64::mmu::init_task_tables(task);
     crate::arch::aarch64::mmu::user_map_task(pt, p.code_va,  code,  true,  false);
     crate::arch::aarch64::mmu::user_map_task(pt, p.stack_va, stack, false, true);
-    register_task_frames(task, code, stack);
+
+    // Шаг 28: ramfs — data-фрейм под таблицу файлов и содержимое.
+    let mut data_pa = 0usize;
+    if p.is_ramfs {
+        data_pa = crate::pmm::alloc_frame().expect("no frame for ramfs data");
+        crate::arch::aarch64::mmu::user_map_task(pt, RAMFS_DATA_VA, data_pa, false, true);
+    }
+    register_task_frames(task, code, stack, data_pa);
     crate::sched::set_pt(task, pt.0, pt.1, pt.2);
-    
     println!("[USER] {}: таблицы привязаны (task {})", p.label, task);
+
+    if p.is_ramfs {
+        unsafe { core::ptr::addr_of_mut!(RAMFS_TASK).write_volatile(task); }
+        println!("[RAMFS] сервис зарегистрирован (task {}), data VA={:#x}", task, RAMFS_DATA_VA);
+    }
+
+    // Шаг 28: клиент ramfs — CAP_PAGE (слот 3) + общая страница в оба AS.
+    // Порядок гарантирует манифест (ramfs раньше console); при старом
+    // образе (fallback) ramfs нет — клиент живёт без файлового сервиса.
+    if p.shared_client {
+        let ramfs = unsafe { core::ptr::addr_of!(RAMFS_TASK).read_volatile() };
+        if ramfs == usize::MAX {
+            println!("[RAMFS] клиент {} без сервиса (ramfs не спавнен)", p.label);
+        } else {
+            let pa = crate::pmm::alloc_frame().expect("no frame for shared page");
+            crate::caps::grant_resource(task, 3, crate::caps::CAP_PAGE,
+                crate::caps::RIGHT_READ | crate::caps::RIGHT_WRITE,
+                pa as u64, crate::config::FRAME_SIZE as u64);
+            let rpt = crate::sched::pt_of(ramfs);
+            crate::arch::aarch64::mmu::user_map_task(pt,   SHARED_CLIENT_VA, pa, false, true);
+            crate::arch::aarch64::mmu::user_map_task(rpt,  SHARED_RAMFS_VA,  pa, false, true);
+            println!("[RAMFS] общая страница pa={:#x}: клиент VA={:#x}, ramfs VA={:#x}",
+                     pa, SHARED_CLIENT_VA, SHARED_RAMFS_VA);
+        }
+    }
     task
 }
 
@@ -222,7 +279,7 @@ pub fn rebuild_prog(slot: usize, p: &Prog) {
     let pt = crate::arch::aarch64::mmu::init_task_tables(slot);
     crate::arch::aarch64::mmu::user_map_task(pt, p.code_va,  code,  true,  false);
     crate::arch::aarch64::mmu::user_map_task(pt, p.stack_va, stack, false, true);
-    register_task_frames(slot, code, stack);
+    register_task_frames(slot, code, stack, 0);
     crate::sched::set_pt(slot, pt.0, pt.1, pt.2);
     crate::println!("[USER] {} восстановлен (slot {})", p.label, slot);
 }
@@ -288,8 +345,8 @@ pub fn grants_tb(task: usize) {
 pub fn kill_current(frame: usize) -> usize {
     let cur = current_task_id();
     let new_frame = crate::sched::terminate_current(frame);
-    let (code, stack) = take_frames(cur);
-    for pa in [code, stack] {
+    let (code, stack, data) = take_frames(cur);
+    for pa in [code, stack, data] {
         if pa != 0 && !crate::pmm::free_frame(pa) {
             println!("[USER] ошибка освобождения фрейма {:#x}", pa);
         }

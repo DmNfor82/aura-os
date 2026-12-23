@@ -92,7 +92,7 @@ pub extern "C" fn kernel_main() {
             initrd::store(img);
             println!("[INITRD] найден: PA=0x{:08x} size={}", img.base_pa, img.size);
             // Шаг 27: ta/tb в списке проверки (диагностика наличия в образе).
-            for n in [b"u" as &[u8], b"console", b"sup", b"m", b"ta", b"tb"] {
+            for n in [b"u" as &[u8], b"ramfs", b"console", b"sup", b"m", b"ta", b"tb"] {
                 match initrd::blob(&img, n) {
                     Some((pa, len)) => println!("[INITRD] {} @ 0x{:08x} size={}",
                         core::str::from_utf8(n).unwrap_or("?"), pa, len),
@@ -118,8 +118,8 @@ pub extern "C" fn kernel_main() {
     crate::println!("[USER] Запуск программ...");
 
     // 23c: реестр спавна — копии имён (без ловушек lifetime) + task id.
-    let mut names: [[u8; 32]; 8] = [[0; 32]; 8];
-    let mut ids:   [usize; 8]    = [0; 8];
+    let mut names: [[u8; 32]; 12] = [[0; 32]; 12];
+    let mut ids:   [usize; 12]    = [0; 12];
     let mut nspawned = 0usize;
     macro_rules! reg { ($name:expr, $t:expr) => {{
         let nm: &[u8] = $name;
@@ -134,6 +134,7 @@ pub extern "C" fn kernel_main() {
     let mut tsup: Option<usize> = None;
     let mut tta: Option<usize> = None;   // шаг 27
     let mut ttb: Option<usize> = None;   // шаг 27
+    let mut tramfs: Option<usize> = None;   // шаг 28: файловый сервис
 
     // Путь 1: манифест из initrd.
     if let Some(img) = crate::initrd::get() {
@@ -161,6 +162,7 @@ pub extern "C" fn kernel_main() {
                             b"vrtc"    => tvrtc = Some(t),
                             b"ta"      => tta = Some(t),
                             b"tb"      => ttb = Some(t),
+                            b"ramfs"    => tramfs = Some(t),
                             _ => {}
                         }
                     }
@@ -238,6 +240,7 @@ pub extern "C" fn kernel_main() {
     // Шаг 27: EP_B раньше прятался в grant_task_b — теперь явный вызов.
     if let Some(tb) = ttb { crate::ep::reassign(crate::ep::EP_B, tb); }
     if let Some(tc) = tc  { crate::ep::reassign(crate::ep::EP_CONSOLE, tc); }
+    if let Some(tr) = tramfs { crate::ep::reassign(crate::ep::EP_RAMFS, tr); }
     crate::ep::dump();
 
     // MMIO-капа консоли — только если консоль запущена.
@@ -252,6 +255,7 @@ pub extern "C" fn kernel_main() {
                                          crate::user::grants_tb);
     }
 
+    if let Some(tr) = tramfs { sched::start(tr); }
     if let Some(tc) = tc { sched::start(tc); }
     if let Some(tb) = ttb { sched::start(tb); }
     if let Some(ta) = tta { sched::start(ta); }

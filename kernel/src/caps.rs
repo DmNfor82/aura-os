@@ -30,6 +30,18 @@ pub const RIGHT_EXEC: u32 = 1;
 
 pub const SVC_ERR: u64 = 2;
 
+
+// ─── Ramfs v1 (шаг 28): право на разделяемую страницу RAM ───
+// В отличие от CAP_MMIO (device-PA из манифеста), CAP_PAGE —
+// страница из PMM, выданная при спавне и замапленная в оба AS
+// (клиент и ramfs). Токен слота = идентификатор клиента:
+// слоты грантов уникальны, чужой токен у процесса возникнуть
+// не может. PA — в res_base, размер — res_size (= FRAME_SIZE).
+pub const CAP_PAGE: u8 = 8;
+pub const RIGHT_READ:  u32 = 2;
+pub const RIGHT_WRITE: u32 = 4;
+
+
 #[derive(Copy, Clone)]
 struct CapCell {
     kind: u8,
@@ -43,6 +55,39 @@ pub enum SendCheck {
     Ok,
     BadToken,
     BadEndpoint,
+}
+
+/// Проверка CAP_PAGE для запроса к ramfs. need_write: WRITE-операция
+/// требует оба права; остальные — только чтение. Отказ считается
+/// в CAPS_STATS[1] — попадает в denial-канал run127.
+pub fn check_page(task: usize, token: u64, need_write: bool) -> bool {
+    if task >= MAX_TASKS { return false; }
+    let slot = token as usize;
+    if slot >= CAPS_PER_TASK {
+        CAPS_STATS[1].fetch_add(1, Ordering::Relaxed);
+        return false;
+    }
+    let daif = caps_lock();
+    let (k, r, v, b, s) = unsafe {
+        (
+            ptr::read_volatile(&CAPS[task][slot].kind),
+            ptr::read_volatile(&CAPS[task][slot].rights),
+            ptr::read_volatile(&CAPS[task][slot].valid),
+            ptr::read_volatile(&CAPS[task][slot].res_base),
+            ptr::read_volatile(&CAPS[task][slot].res_size),
+        )
+    };
+    caps_unlock(daif);
+
+    let need = if need_write { RIGHT_READ | RIGHT_WRITE } else { RIGHT_READ };
+    let ok = v && k == CAP_PAGE && (r & need) == need
+        && s == crate::config::FRAME_SIZE as u64
+        && b >= crate::config::RAM_BASE as u64
+        && b < (crate::config::RAM_BASE + crate::config::RAM_SIZE) as u64;
+
+    if ok { CAPS_STATS[0].fetch_add(1, Ordering::Relaxed); }
+    else  { CAPS_STATS[1].fetch_add(1, Ordering::Relaxed); }
+    ok
 }
 
 /// Проверка send: token валиден, kind=CAP_SEND, endpoint совпадает с dst.
