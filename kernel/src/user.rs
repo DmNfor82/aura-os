@@ -59,15 +59,16 @@ pub const SHARED_CLIENT_VA: usize   = USER_BASE + 0x50000;
 pub const SHARED_RAMFS_VA: usize    = USER_BASE + 0x160000;
 
 // Встроенные образы — fallback, если initrd не пришёл.
-static BUILTIN_U:       &[u8] = include_bytes!("../../user-programs/user-elf/u");
-static BUILTIN_CONSOLE: &[u8] = include_bytes!("../../user-programs/user-elf/console");
-static BUILTIN_SUP:     &[u8] = include_bytes!("../../user-programs/user-elf/sup");
-static BUILTIN_M:       &[u8] = include_bytes!("../../user-programs/user-elf/m");
-static BUILTIN_VIRQ:    &[u8] = include_bytes!("../../user-programs/user-elf/virq");
-static BUILTIN_VRTC:    &[u8] = include_bytes!("../../user-programs/user-elf/vrtc");
-static BUILTIN_TA:      &[u8] = include_bytes!("../../user-programs/user-elf/ta");
-static BUILTIN_TB:      &[u8] = include_bytes!("../../user-programs/user-elf/tb");
-static BUILTIN_RAMFS: &[u8] = include_bytes!("../../user-programs/user-elf/ramfs");
+static BUILTIN_U:       &[u8]   = include_bytes!("../../user-programs/user-elf/u");
+static BUILTIN_CONSOLE: &[u8]   = include_bytes!("../../user-programs/user-elf/console");
+static BUILTIN_SUP:     &[u8]   = include_bytes!("../../user-programs/user-elf/sup");
+static BUILTIN_M:       &[u8]   = include_bytes!("../../user-programs/user-elf/m");
+static BUILTIN_VIRQ:    &[u8]   = include_bytes!("../../user-programs/user-elf/virq");
+static BUILTIN_VRTC:    &[u8]   = include_bytes!("../../user-programs/user-elf/vrtc");
+static BUILTIN_TA:      &[u8]   = include_bytes!("../../user-programs/user-elf/ta");
+static BUILTIN_TB:      &[u8]   = include_bytes!("../../user-programs/user-elf/tb");
+static BUILTIN_RAMFS: &[u8]     =   include_bytes!("../../user-programs/user-elf/ramfs");
+static BUILTIN_INTRUDER: &[u8]  = include_bytes!("../../user-programs/user-elf/intruder");
 
 // Регрессия: ожидаемые размеры PT_LOAD (программа + brk линкера).
 const EXPECTED_U_TEXT: usize       = 104;   // 25 × 4 + brk
@@ -79,6 +80,7 @@ const EXPECTED_VRTC_TEXT: usize   = 144;    // шаг 26: 35 × 4 + brk — СВ
 const EXPECTED_TA_TEXT: usize      = 68;    // шаг 27: 16 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
 const EXPECTED_TB_TEXT: usize      = 48;    // шаг 27: 11 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
 const EXPECTED_RAMFS_TEXT: usize   = 436;   //шаг 28: 108 × 4 + brk — сверено по objdump
+const EXPECTED_INTRUDER_TEXT: usize = 128;   // шаг 30: 31 × 4 + brk — сверено по objdump
 
 // Канареечные слова: ловят устаревший/испорченный бинарь.
 // sup word 2 — исправленный cbnz «сам на себя» (b5000002);
@@ -93,6 +95,7 @@ const CANARY_VRTC:     (usize, u32) = (34, 0x17FFFFF6);     // шаг 26: b 1b �
 const CANARY_TA: (usize, u32) = (15, 0x17FFFFF3);           // b → слово 2 (после инициализации x19/x20); сверено по objdump
 const CANARY_TB: (usize, u32) = (10, 0x17FFFFF7);           // b → слово 1 (после инициализации x20); сверено по objdump
 const CANARY_RAMFS: (usize, u32) = (107, 0x17FFFF9C);       // b 10b (главный цикл): слово 107 → слово 7; сверено по objdump
+const CANARY_INTRUDER: (usize, u32) = (23, 0x17FFFFFF); // b 10b: слово 23 → слово 22; сверено по objdump
 
 /* Шаг 23a: опись программы — всё, что нужно для запуска из initrd
 (fallback — builtin). Добавление новой программы в систему =
@@ -109,21 +112,38 @@ pub struct Prog {
     pub is_ramfs: bool,       // шаг 28: data-фрейм + приёмник общих страниц клиентов
 }
 
+pub static PROG_INTRUDER: Prog = Prog { 
+    name: b"intruder", 
+    label: "intruder",
+    builtin: BUILTIN_INTRUDER, 
+    code_va: USER_BASE + 0x180000, 
+    stack_va: USER_BASE + 0x190000,
+    expected: EXPECTED_INTRUDER_TEXT, 
+    canary: CANARY_INTRUDER, 
+    shared_client: false, 
+    is_ramfs: false 
+};
+
 pub static PROG_U:       Prog = Prog { name: b"u",       label: "u",
     builtin: BUILTIN_U,       code_va: USER_CODE_VA,      stack_va: USER_STACK_VA,
     expected: EXPECTED_U_TEXT,       canary: CANARY_U, shared_client: false, is_ramfs: false };
+
 pub static PROG_CONSOLE: Prog = Prog { name: b"console", label: "console",
     builtin: BUILTIN_CONSOLE, code_va: CONSOLE_CODE_VA,   stack_va: CONSOLE_STACK_VA,
     expected: EXPECTED_CONSOLE_TEXT, canary: CANARY_CONSOLE, shared_client: true, is_ramfs: false };
+
 pub static PROG_SUP:     Prog = Prog { name: b"sup",     label: "sup",
     builtin: BUILTIN_SUP,     code_va: SUP_CODE_VA,       stack_va: SUP_STACK_VA,
     expected: EXPECTED_SUP_TEXT,     canary: CANARY_SUP, shared_client: false, is_ramfs: false };
+
 pub static PROG_M:       Prog = Prog { name: b"m",       label: "m",
     builtin: BUILTIN_M,       code_va: M_CODE_VA,         stack_va: M_STACK_VA,
     expected: EXPECTED_M_TEXT,       canary: CANARY_M, shared_client: false, is_ramfs: false };
+
 pub static PROG_VIRQ: Prog = Prog { name: b"virq", label: "virq",
     builtin: BUILTIN_VIRQ,    code_va: VIRQ_CODE_VA,      stack_va: VIRQ_STACK_VA,
     expected: EXPECTED_VIRQ_TEXT,    canary: CANARY_VIRQ, shared_client: false, is_ramfs: false };
+
 pub static PROG_VRTC: Prog = Prog { name: b"vrtc", label: "vrtc",
     builtin: BUILTIN_VRTC,    code_va: VRTC_CODE_VA,      stack_va: VRTC_STACK_VA,
     expected: EXPECTED_VRTC_TEXT,    canary: CANARY_VRTC, shared_client: false, is_ramfs: false };
@@ -134,8 +154,8 @@ pub static PROG_TA: Prog = Prog { name: b"ta", label: "ta",
 pub static PROG_TB: Prog = Prog { name: b"tb", label: "tb",
     builtin: BUILTIN_TB,      code_va: TB_CODE_VA,        stack_va: TB_STACK_VA,
     expected: EXPECTED_TB_TEXT,      canary: CANARY_TB, shared_client: false, is_ramfs: false };
-pub static PROG_LIST: [&Prog; 9] = [&PROG_U, &PROG_CONSOLE, &PROG_M, &PROG_SUP,
-    &PROG_VIRQ, &PROG_VRTC, &PROG_TA, &PROG_TB, &PROG_RAMFS];    
+pub static PROG_LIST: [&Prog; 10] = [&PROG_U, &PROG_CONSOLE, &PROG_M, &PROG_SUP,
+    &PROG_VIRQ, &PROG_VRTC, &PROG_TA, &PROG_TB, &PROG_RAMFS, &PROG_INTRUDER];
 pub static PROG_RAMFS: Prog = Prog { name: b"ramfs", label: "ramfs",
     builtin: BUILTIN_RAMFS,   code_va: RAMFS_CODE_VA,       stack_va: RAMFS_STACK_VA,
     expected: EXPECTED_RAMFS_TEXT,   canary: CANARY_RAMFS,

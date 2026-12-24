@@ -41,7 +41,9 @@ MANIFEST = [
     ("virq",    2, 0),
     ("vrtc",    3, 0),        # шаг 26: второй драйвер — на отдельном ядре
     ("ta",      0, 0),        # шаг 27: производитель — в user-space
-    ("tb",      1, 0),        # шаг 27: потребитель — в user-space    
+    ("tb",      1, 0),        # шаг 27: потребитель — в user-space
+
+    ("intruder", 5, 0),  # запуск на 5-м ядре   
 ]
 
 # Гранты: (имя, kind, slot, rights, a, b). Состав сверять с BUILTIN_GRANTS в ядре.
@@ -71,6 +73,9 @@ GRANTS = [
     ("ramfs",   KIND_RECV, 0, RIGHT_EXEC, 0,          0),
     ("ramfs",   KIND_SEND, 1, RIGHT_EXEC, EP_CONSOLE, 0),
     ("console", KIND_SEND, 2, RIGHT_EXEC, EP_RAMFS,   0),   # EP_RAMFS = 4
+    #
+    ("intruder", KIND_SEND, 0, RIGHT_EXEC, EP_RAMFS, 0),   # slot 0 → ep 4, шаг 30
+    ("intruder", KIND_MMIO, 1, RIGHT_EXEC, UART_PA, UART_SIZE),  # UART для лампы R
 ]
 
 def build_manifest(present):

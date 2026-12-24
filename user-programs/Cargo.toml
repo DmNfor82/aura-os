@@ -43,3 +43,7 @@ path = "src/tb.rs"
 [[bin]]
 name = "ramfs"
 path = "src/ramfs.rs"
+
+[[bin]]
+name = "intruder"
+path = "src/intruder.rs"

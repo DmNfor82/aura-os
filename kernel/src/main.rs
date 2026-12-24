@@ -135,6 +135,7 @@ pub extern "C" fn kernel_main() {
     let mut tta: Option<usize> = None;   // шаг 27
     let mut ttb: Option<usize> = None;   // шаг 27
     let mut tramfs: Option<usize> = None;   // шаг 28: файловый сервис
+    let mut tintruder: Option<usize> = None;   // шаг 30: проба гейтвея ramfs
 
     // Путь 1: манифест из initrd.
     if let Some(img) = crate::initrd::get() {
@@ -163,6 +164,7 @@ pub extern "C" fn kernel_main() {
                             b"ta"      => tta = Some(t),
                             b"tb"      => ttb = Some(t),
                             b"ramfs"    => tramfs = Some(t),
+                            b"intruder" => tintruder = Some(t),
                             _ => {}
                         }
                     }
@@ -279,6 +281,11 @@ pub extern "C" fn kernel_main() {
         crate::supervisor::register_user(tr, &crate::user::PROG_VRTC,
                                          crate::user::grants_vrtc);
         sched::start(tr);
+    }
+    // Шаг 30: intruder стартует последней — гранты уже применены.
+    // Регистрация в супервизоре не нужна: рестарт-путь не тестируется.
+    if let Some(ti) = tintruder {
+        sched::start(ti);
     }
 
     crate::println!("[INIT] Initialization complete");
