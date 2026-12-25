@@ -68,6 +68,5 @@ pub unsafe extern "C" fn _start() -> ! {
         "strb w0, [x9]",
         "ret",
         options(noreturn)
-    );
-    unreachable!()
+    );    
 }

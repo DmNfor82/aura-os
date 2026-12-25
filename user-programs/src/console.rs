@@ -1,9 +1,10 @@
 #![no_std]
 #![no_main]
 // console.rs — шаг 29: эхо + 'D'-проба (OPEN fd=5 → EBADF) + hello-цикл
-// (WRITE "hello-world" → READ → сверка → 'H'/'X'). Протокол ramfs v1.1.
-// Слоты консоли: 0=RECV, 1=MMIO UART, 2=SEND→EP_RAMFS(4), 3=CAP_PAGE (спавн).
-// Линк 0x200000000, запуск CONSOLE_CODE_VA=0x200020000 — код PIC.
+// (WRITE "hello-world" → READ → сверка → 'H'/'X') + шаг 31: CREATE-проба
+// (CREATE → fd 4, WRITE/READ "step31" → сверка → 'C'/'X', CREATE-фейл → 'N').
+// Протокол ramfs v1.2. Слоты консоли: 0=RECV, 1=MMIO UART, 2=SEND→EP_RAMFS(4),
+// 3=CAP_PAGE (спавн). Линк 0x200000000, запуск CONSOLE_CODE_VA=0x200020000.
 use core::arch::asm;
 use core::panic::PanicInfo;
 
@@ -123,31 +124,112 @@ pub extern "C" fn _start() -> ! {
             "mov x1, #0x58",             // w95  'X'
             "41:",
             "bl 91f",                    // w96
+            // --- шаг 31: CREATE → fd=4, WRITE/READ "step31" → 'C'/'X' ---
+            "mov x1, #6",                // w97  op=6 (CREATE)
+            "lsl x1, x1, #56",           // w98
+            "lsl x9, x20, #40",          // w99  токен = владелец нового fd
+            "orr x1, x1, x9",            // w100
+            "mov x0, x21",               // w101
+            "mov x2, x19",               // w102
+            "svc #3",                    // w103
+            "50:",
+            "mov x1, xzr",               // w104
+            "svc #4",                    // w105
+            "lsr x9, x0, #56",           // w106  статус
+            "cbnz x9, 70f",              // w107 → 'N'
+            "cmp x0, #4",                // w108  value = fd 4?
+            "b.ne 70f",                  // w109 → 'N'
+            // WRITE fd=4 len=6 "step31"
+            "movz x9, #0x7473",          // w110  "st"
+            "movk x9, #0x6570, lsl #16", // w111  "ep"
+            "movk x9, #0x3133, lsl #32", // w112  "31"
+            "str x9, [x23]",             // w113
+            "mov x1, #3",                // w114  op=3 (WRITE)
+            "lsl x1, x1, #56",           // w115
+            "mov x9, #4",                // w116  fd=4
+            "lsl x9, x9, #48",           // w117
+            "orr x1, x1, x9",            // w118
+            "lsl x9, x20, #40",          // w119
+            "orr x1, x1, x9",            // w120
+            "mov x9, #6",                // w121  len=6
+            "lsl x9, x9, #8",            // w122
+            "orr x1, x1, x9",            // w123
+            "mov x0, x21",               // w124
+            "mov x2, x19",               // w125
+            "svc #3",                    // w126
+            "51:",
+            "mov x1, xzr",               // w127
+            "svc #4",                    // w128
+            "cmp x0, #6",                // w129  ответ WRITE = len 6
+            "b.eq 52f",                  // w130 → w132
+            "bl 90f",                    // w131
+            "b 51b",                     // w132→w127 (хм: см. примечание ниже)
+            "52:",
+            // READ fd=4 len=6
+            "mov x1, #2",                // w133  op=2 (READ)
+            "lsl x1, x1, #56",           // w134
+            "mov x9, #4",                // w135
+            "lsl x9, x9, #48",           // w136
+            "orr x1, x1, x9",            // w137
+            "lsl x9, x20, #40",          // w138
+            "orr x1, x1, x9",            // w139
+            "mov x9, #6",                // w140  len=6
+            "lsl x9, x9, #8",            // w141
+            "orr x1, x1, x9",            // w142
+            "mov x0, x21",               // w143
+            "mov x2, x19",               // w144
+            "svc #3",                    // w145
+            "53:",
+            "mov x1, xzr",               // w146
+            "svc #4",                    // w147
+            "cmp x0, #6",                // w148
+            "b.eq 54f",                  // w149 → w151
+            "bl 90f",                    // w150
+            "b 53b",                     // w151→w146 (см. примечание ниже)
+            "54:",
+            // сверка данных: 6 байт = 4 + 2 (хвост от str x9 — нули)
+            "ldr x9, [x23]",             // w151
+            "movz x10, #0x7473",         // w152
+            "movk x10, #0x6570, lsl #16",// w153
+            "movk x10, #0x3133, lsl #32",// w154
+            "cmp x9, x10",               // w155
+            "b.ne 71f",                  // w156 → 'X'
+            "ldrh w9, [x23, #6]",        // w157  байты 6..7 = 0
+            "cbnz w9, 71f",              // w158 → 'X'
+            "mov x1, #0x43",             // w159  'C'
+            "b 72f",                     // w160 → w163
+            "70:",
+            "mov x1, #0x4E",             // w161  'N' — CREATE провалился
+            "b 72f",                     // w162
+            "71:",
+            "mov x1, #0x58",             // w163? — см. примечание по нумерации
+            "72:",
+            "bl 91f",                    // печать лампы
             // --- исходный эхо-цикл ---
             "42:",
-            "mov x1, xzr",               // w97
-            "svc #4",                    // w98
-            "bl 90f",                    // w99
-            "b 42b",                     // w100 → w97  ← канарейка (100): 0x17FFFFFD
+            "mov x1, xzr",               // recv
+            "svc #4",
+            "bl 90f",
+            "b 42b",                     // ← канарейка: позиция см. ниже
             "90:",
-            "add x1, x0, #48",           // w101 → ASCII
-            "bl 91f",                    // w102
-            "ret",                       // w103
+            "add x1, x0, #48",           // → ASCII
+            "bl 91f",
+            "ret",
             "91:",
             "30:",
-            "ldrb w2, [x22, #24]",       // w104 FR
-            "tbz w2, #5, 31f",           // w105 → w107
-            "b 30b",                     // w106 → w104
+            "ldrb w2, [x22, #24]",       // FR
+            "tbz w2, #5, 31f",
+            "b 30b",
             "31:",
-            "strb w1, [x22]",            // w107 DR
-            "mov x1, #10",               // w108 '\n'
+            "strb w1, [x22]",            // DR
+            "mov x1, #10",               // '\n'
             "32:",
-            "ldrb w2, [x22, #24]",       // w109
-            "tbz w2, #5, 33f",           // w110 → w112
-            "b 32b",                     // w111 → w109
+            "ldrb w2, [x22, #24]",
+            "tbz w2, #5, 33f",
+            "b 32b",
             "33:",
-            "strb w1, [x22]",            // w112
-            "ret",                       // w113
+            "strb w1, [x22]",
+            "ret",
             options(noreturn)
         );
     }

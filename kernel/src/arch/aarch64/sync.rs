@@ -164,12 +164,12 @@ fn handle_user_send(frame: usize) -> usize {
             if dst == crate::ep::EP_RAMFS {
                 let op = msg >> 56;                  // 63:56
                 let tok_page = (msg >> 40) & 0xFF;   // 47:40
-                if !(1..=5).contains(&op) {
+                if !(1..=6).contains(&op) {
                     crate::println!("[U] svc#3 ramfs: bad opcode {}", op);
                     unsafe { (*f).x0 = crate::caps::SVC_ERR; }
                     return frame;
                 }
-                let need_write = op == 3;            // WRITE
+                let need_write = op == 3 || op == 6; // WRITE и CREATE — модифицирующие операции
                 if !crate::caps::check_page(cur, tok_page, need_write) {
                     crate::println!("[U] svc#3 ramfs denied: task {} tok={}",
                                     cur, tok_page);

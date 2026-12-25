@@ -72,14 +72,14 @@ static BUILTIN_INTRUDER: &[u8]  = include_bytes!("../../user-programs/user-elf/i
 
 // Регрессия: ожидаемые размеры PT_LOAD (программа + brk линкера).
 const EXPECTED_U_TEXT: usize       = 104;   // 25 × 4 + brk
-const EXPECTED_CONSOLE_TEXT: usize = 460;   // шаг 29: 114 × 4 + brk — сверить по objdump
+const EXPECTED_CONSOLE_TEXT: usize = 736;    //шаг 31: 183 × 4 + brk — сверено по objdump
 const EXPECTED_SUP_TEXT: usize     = 28;    // 6 × 4 + brk
 const EXPECTED_M_TEXT: usize       = 24;    // 5 × 4 + brk
 const EXPECTED_VIRQ_TEXT: usize   = 120;    // 30 × 4 (остаток 22: яд-блок +4 инстр. после 22c-пролога; 29 × 4 + brk)
 const EXPECTED_VRTC_TEXT: usize   = 144;    // шаг 26: 35 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
 const EXPECTED_TA_TEXT: usize      = 68;    // шаг 27: 16 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
 const EXPECTED_TB_TEXT: usize      = 48;    // шаг 27: 11 × 4 + brk — СВЕРИТЬ ПО OBJDUMP до сборки ядра!
-const EXPECTED_RAMFS_TEXT: usize   = 436;   //шаг 28: 108 × 4 + brk — сверено по objdump
+const EXPECTED_RAMFS_TEXT: usize = 744;   //шаг 31: 186 × 4 — сверено по objdump
 const EXPECTED_INTRUDER_TEXT: usize = 128;   // шаг 30: 31 × 4 + brk — сверено по objdump
 
 // Канареечные слова: ловят устаревший/испорченный бинарь.
@@ -88,13 +88,13 @@ const EXPECTED_INTRUDER_TEXT: usize = 128;   // шаг 30: 31 × 4 + brk — с�
 // m word 3 — strb → Data Abort.
 const CANARY_SUP:      (usize, u32) = (2,  0xB5000002);
 const CANARY_U:        (usize, u32) = (24, 0x17FFFFE8);
-const CANARY_CONSOLE: (usize, u32) = (100, 0x17FFFFFD); // b 42b: слово 100 → слово 97
+const CANARY_CONSOLE: (usize, u32) = (0xA9, 0x17FFFFFD); // b 42b (смещение 0x2A4 / 4)
 const CANARY_M:        (usize, u32) = (3,  0x39000060);
 const CANARY_VIRQ:     (usize, u32) = (28, 0x17FFFFEF);     // b 1b — офсет пересчитан по факту (−17 слов: путь через вставку)
 const CANARY_VRTC:     (usize, u32) = (34, 0x17FFFFF6);     // шаг 26: b 1b — слово 34 → слово 24 (−10 слов), сверить по objdump!
 const CANARY_TA: (usize, u32) = (15, 0x17FFFFF3);           // b → слово 2 (после инициализации x19/x20); сверено по objdump
 const CANARY_TB: (usize, u32) = (10, 0x17FFFFF7);           // b → слово 1 (после инициализации x20); сверено по objdump
-const CANARY_RAMFS: (usize, u32) = (107, 0x17FFFF9C);       // b 10b (главный цикл): слово 107 → слово 7; сверено по objdump
+const CANARY_RAMFS: (usize, u32)   = (0xB4, 0x17FFFF64); // b 10b (смещение 0x2D0 / 4)
 const CANARY_INTRUDER: (usize, u32) = (23, 0x17FFFFFF); // b 10b: слово 23 → слово 22; сверено по objdump
 
 /* Шаг 23a: опись программы — всё, что нужно для запуска из initrd
